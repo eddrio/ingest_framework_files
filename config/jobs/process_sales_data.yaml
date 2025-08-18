@@ -36,3 +36,22 @@ sql_path: "config/sql/merge_sales_data.sql"
 state_tracking:
   method: sqlite
   db_path: "data/state/state.db"
+
+
+transform:
+  md_user_load_from: "file_ctime"        # "file_ctime" o "filename_date"
+  md_origin_template: "{filename}"       # se guarda el nombre del archivo; usa "{path}" para ruta completa
+  business_key: ["sale_id"]              # BK(s) que NO deben entrar al hash
+
+  hash:
+    enabled: true
+    # Si pones 'include', se usa exactamente ese orden de columnas.
+    # Si lo dejas vacío/ausente, se calcula: (todas las columnas del schema)
+    #   - menos las md_*,
+    #   - menos las business_key.
+    include: ["product_name", "quantity", "sale_amount", "sale_date"]
+    exclude: []                          # columnas adicionales a excluir del hash
+    algorithm: "sha256"                  # sha256 | sha1 | md5 (sha256 recomendado)
+    null_token: "<NULL>"                 # cómo representar nulos al hashear
+    date_format: "%Y-%m-%d"              # formato determinista para fechas
+    case: "none"                         # none | lower | upper

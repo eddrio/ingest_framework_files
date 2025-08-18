@@ -1,36 +1,47 @@
 from __future__ import annotations
-from pathlib import Path
-from typing import Iterator, Optional, Tuple, Any
+
+from typing import Any, Callable, Iterator
+from logging import Logger
 import pandas as pd
 
-from ..ports.readers import BaseReader
-from ..reader_factory import build_reader_factory
-from ..processing.transformer import Transformer
+from src.data_loader.processing.transformer import Transformer
 
 
 class FileProcessor:
-    def __init__(self, job_cfg: dict, logger: Any, reader_factory=None):
+    """
+    Orquesta la lectura por lotes y la transformación de DataFrames
+    usando el Transformer. Se apoya en una fábrica de lectores.
+    """
+
+    def __init__(self, job_cfg: dict, logger: Logger, reader_factory: Callable):
         self.job_cfg = job_cfg
         self.logger = logger
+        self.reader_factory = reader_factory
 
         fs_cfg = job_cfg.get("file_source", {}) or {}
-        self.schema_cfg = fs_cfg.get("schema", {}) or {}
+        self.schema_cfg = fs_cfg.get("schema") or {}
+        self.reader_options = fs_cfg.get("options") or {}
 
-        # build_reader_factory(schema, logger) devuelve una función que toma sólo (path)
-        self.reader_factory = reader_factory or build_reader_factory(self.schema_cfg, logger)
+        # Config de transformación (metadatos, hash, BK, etc.)
+        self.transform_cfg = job_cfg.get("transform") or {}
 
-        # Archivo actual (para calcular md_user_load a partir del mtime)
-        self._current_file: Optional[Path] = None
+        # ⚠️ Orden correcto: (schema_cfg, logger, transform_cfg)
+        self.transformer = Transformer(self.schema_cfg, logger, self.transform_cfg)
 
-    def read_batches(self, file_path: Path) -> Iterator[pd.DataFrame]:
-        """Crea el reader del archivo y va devolviendo los DataFrames."""
-        self._current_file = Path(file_path)
-        reader: BaseReader = self.reader_factory(file_path)
-        yield from reader.read()
+        self._current_file: str | None = None
 
-    def transform(self, df: pd.DataFrame) -> Tuple[pd.DataFrame, pd.DataFrame]:
-        """Instancia Transformer por archivo (usa _current_file)."""
-        if self._current_file is None:
-            raise RuntimeError("No hay archivo actual. Llama a read_batches(file_path) primero.")
-        transformer = Transformer(self.schema_cfg, self._current_file, self.logger)
-        return transformer.transform(df)
+    def read_batches(self, file_path: str) -> Iterator[pd.DataFrame]:
+        """
+        Crea un reader para file_path y va rindiendo DataFrames (batches).
+        """
+        self._current_file = file_path
+        # La fábrica debe aceptar (path, schema_cfg, logger)
+        reader: Any = self.reader_factory(file_path, self.schema_cfg, self.logger)
+        for df in reader.read():
+            yield df
+
+    def transform(self, df: pd.DataFrame):
+        """
+        Aplica transformación completa y devuelve (good_df, bad_df).
+        """
+        return self.transformer.transform(df, current_file=self._current_file)

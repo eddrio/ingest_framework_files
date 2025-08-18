@@ -1,38 +1,48 @@
 from __future__ import annotations
+
 from pathlib import Path
+from typing import Iterator, Dict, Any, Optional
+from logging import Logger
+
 import pandas as pd
-from typing import Dict, Iterator, Any
-from ..ports.readers import BaseReader
+
+from src.data_loader.ports.readers import BaseReader
+
 
 class CsvReader(BaseReader):
-    def __init__(self, path: Path, schema_cfg: Dict[str, Any], logger):
-        self.path = Path(path)
-        self.schema_cfg = schema_cfg or {}
+    """
+    Lector CSV configurable:
+    - Usa 'options' del YAML (sep, encoding, na_values, etc.)
+    - Respeta schema.thousands y schema.decimal
+    """
+
+    def __init__(self, path: Path, schema_cfg: Dict, logger: Logger, **reader_options: Any) -> None:
+        self.path = path
+        self.schema = schema_cfg or {}
         self.logger = logger
+        self.reader_options = reader_options or {}
 
     def read(self) -> Iterator[pd.DataFrame]:
-        schema = self.schema_cfg or {}
-        opts = (schema.get("options") or {})  # por si algún día lo inyectas aquí
-        thousands = schema.get("thousands", None)
-        decimal = schema.get("decimal", ".")
-        na_values = schema.get("na_values") or opts.get("na_values") \
-                    or ["", "NULL", "Null", "NaN", "N/A", "None", "-"]
+        opts = self.reader_options.copy()
 
-        common_kwargs = {
-            "sep": opts.get("sep", ";"),
-            "encoding": opts.get("encoding", "utf-8"),
-            "dtype": "object",                 # todo string primero
-            "keep_default_na": True,
-            "na_values": na_values,
-            "engine": "python",                # tolerante con comillas/escapes
-        }
-        # Solo pasa 'thousands' y 'decimal' si tienen un char válido
-        if isinstance(thousands, str) and len(thousands) == 1:
-            common_kwargs["thousands"] = thousands
-        if isinstance(decimal, str) and len(decimal) == 1:
-            common_kwargs["decimal"] = decimal
+        sep: str = opts.pop("sep", ",")
+        encoding: str = opts.pop("encoding", "utf-8")
+        na_values = opts.pop("na_values", None)
 
-        self.logger.debug(f"Leyendo CSV {self.path} con kwargs: {common_kwargs}")
+        # Del schema (no siempre vienen en options)
+        thousands: Optional[str] = self.schema.get("thousands")
+        decimal: Optional[str] = self.schema.get("decimal", ".")
 
-        df = pd.read_csv(self.path, **common_kwargs)
+        self.logger.info(f"Fábrica de lectores: creando lector 'csv' para {self.path}")
+
+        df = pd.read_csv(
+            self.path,
+            sep=sep,
+            encoding=encoding,
+            na_values=na_values,
+            engine="python",       # tolerante con separadores/escape
+            thousands=thousands,
+            decimal=decimal,
+        )
+
         yield df

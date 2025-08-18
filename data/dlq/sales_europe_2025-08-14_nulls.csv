@@ -1,2 +1,2 @@
-sale_id,product_name,quantity,sale_amount,sale_date,md_user_load,md_origin
-20005,,50.0,1250.00,2025-08-15,2025-08-14 16:24:55.044798,sales_europe_2025-08-14_nulls.csv
+sale_id,product_name,quantity,sale_amount,sale_date,md_user_load,md_origin,md_hash,_error
+20005,,50,1250.0,2025-08-15,2025-08-17 21:50:56.759248,sales_europe_2025-08-14_nulls.csv,bfe10b18d8ab71af135939763209f41f595ed28f1856592caf8d862d782c936e,Nulls in required columns
