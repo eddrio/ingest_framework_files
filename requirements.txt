@@ -1,0 +1,8 @@
+
+pandas>=2.2
+PyYAML>=6.0
+oracledb>=2.0
+python-dotenv>=1.0
+openpyxl>=3.1
+pyxlsb>=1.0
+pyarrow>=15.0

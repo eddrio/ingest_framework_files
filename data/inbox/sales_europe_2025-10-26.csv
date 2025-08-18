@@ -1,0 +1,5 @@
+sale_id;product_name;quantity;sale_amount;sale_date
+9001;Laptop Pro X1;5;7500.00;2025-08-10
+9002;Monitor Curvo 34";10;8500.50;2025-08-10
+9007;Nuctua;30;3500.00;2025-08-11
+9008;Microphone Logi;10;3000.00;2025-08-11

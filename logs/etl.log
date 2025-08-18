@@ -1,0 +1,1618 @@
+2025-08-17 21:54:15,296 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'sqlite'
+2025-08-17 21:55:06,300 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'sqlite'
+2025-08-17 21:57:12,376 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'sqlite'
+2025-08-17 21:58:53,264 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'sqlite'
+2025-08-17 21:58:53,295 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-17 21:58:53,295 - ETL_Framework - INFO - Procesando archivo: data/inbox/collections_2025-10-26.xlsx
+2025-08-17 21:58:53,296 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_SALES' LIKE 'SALES'...
+2025-08-17 21:58:53,310 - ETL_Framework - INFO - PTT ORA$PTT_STG_SALES creada para esta sesión.
+2025-08-17 21:58:53,310 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'xlsx' para data/inbox/collections_2025-10-26.xlsx
+2025-08-17 21:58:53,362 - ETL_Framework - INFO - SQLite Tracker: Registrado 'collections_2025-10-26.xlsx' con estado 'FAILED'.
+2025-08-17 21:58:53,363 - ETL_Framework - ERROR - Fallo procesando data/inbox/collections_2025-10-26.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 18, in read_batches
+    yield from reader.read()
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/readers/excel_reader.py", line 16, in read
+    df = pd.read_excel(self.path, sheet_name=sheet_name, engine="openpyxl")
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/excel/_base.py", line 495, in read_excel
+    io = ExcelFile(
+        io,
+    ...<2 lines>...
+        engine_kwargs=engine_kwargs,
+    )
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/excel/_base.py", line 1567, in __init__
+    self._reader = self._engines[engine](
+                   ~~~~~~~~~~~~~~~~~~~~~^
+        self._io,
+        ^^^^^^^^^
+        storage_options=storage_options,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        engine_kwargs=engine_kwargs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/excel/_openpyxl.py", line 553, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        filepath_or_buffer,
+        ^^^^^^^^^^^^^^^^^^^
+        storage_options=storage_options,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        engine_kwargs=engine_kwargs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/excel/_base.py", line 573, in __init__
+    self.book = self.load_workbook(self.handles.handle, engine_kwargs)
+                ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/excel/_openpyxl.py", line 572, in load_workbook
+    return load_workbook(
+        filepath_or_buffer,
+        **(default_kwargs | engine_kwargs),
+    )
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib/python3.13/site-packages/openpyxl/reader/excel.py", line 346, in load_workbook
+    reader = ExcelReader(filename, read_only, keep_vba,
+                         data_only, keep_links, rich_text)
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib/python3.13/site-packages/openpyxl/reader/excel.py", line 123, in __init__
+    self.archive = _validate_archive(fn)
+                   ~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib/python3.13/site-packages/openpyxl/reader/excel.py", line 95, in _validate_archive
+    archive = ZipFile(filename, 'r')
+  File "/usr/lib64/python3.13/zipfile/__init__.py", line 1385, in __init__
+    self._RealGetContents()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/zipfile/__init__.py", line 1452, in _RealGetContents
+    raise BadZipFile("File is not a zip file")
+zipfile.BadZipFile: File is not a zip file
+2025-08-17 21:58:53,368 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-11.csv
+2025-08-17 21:58:53,371 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-08-11.csv
+2025-08-17 21:58:53,381 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-11.csv' con estado 'FAILED'.
+2025-08-17 21:58:53,382 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-08-11.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 18, in read_batches
+    yield from reader.read()
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/readers/csv_reader.py", line 31, in read
+    df = pd.read_csv(self.path, **common_kwargs, **passthrough)
+TypeError: read_csv() got an unexpected keyword argument 'sheet_name'
+2025-08-17 21:58:53,382 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 21:58:53,384 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 21:58:53,392 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-14_nulls.csv' con estado 'FAILED'.
+2025-08-17 21:58:53,393 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-08-14_nulls.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 18, in read_batches
+    yield from reader.read()
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/readers/csv_reader.py", line 31, in read
+    df = pd.read_csv(self.path, **common_kwargs, **passthrough)
+TypeError: read_csv() got an unexpected keyword argument 'sheet_name'
+2025-08-17 21:58:53,393 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-10-26.csv
+2025-08-17 21:58:53,396 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-10-26.csv
+2025-08-17 21:58:53,405 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-10-26.csv' con estado 'FAILED'.
+2025-08-17 21:58:53,406 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-10-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 18, in read_batches
+    yield from reader.read()
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/readers/csv_reader.py", line 31, in read
+    df = pd.read_csv(self.path, **common_kwargs, **passthrough)
+TypeError: read_csv() got an unexpected keyword argument 'sheet_name'
+2025-08-17 21:58:53,406 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-11-26.csv
+2025-08-17 21:58:53,408 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-11-26.csv
+2025-08-17 21:58:53,416 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-11-26.csv' con estado 'FAILED'.
+2025-08-17 21:58:53,417 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 18, in read_batches
+    yield from reader.read()
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/readers/csv_reader.py", line 31, in read
+    df = pd.read_csv(self.path, **common_kwargs, **passthrough)
+TypeError: read_csv() got an unexpected keyword argument 'sheet_name'
+2025-08-17 21:58:53,417 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 21:58:53,420 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 21:58:53,428 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2026-11-26.csv' con estado 'FAILED'.
+2025-08-17 21:58:53,429 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2026-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 18, in read_batches
+    yield from reader.read()
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/readers/csv_reader.py", line 31, in read
+    df = pd.read_csv(self.path, **common_kwargs, **passthrough)
+TypeError: read_csv() got an unexpected keyword argument 'sheet_name'
+2025-08-17 21:58:53,429 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2027-11-26.csv
+2025-08-17 21:58:53,431 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2027-11-26.csv
+2025-08-17 21:58:53,440 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2027-11-26.csv' con estado 'FAILED'.
+2025-08-17 21:58:53,441 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2027-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 18, in read_batches
+    yield from reader.read()
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/readers/csv_reader.py", line 31, in read
+    df = pd.read_csv(self.path, **common_kwargs, **passthrough)
+TypeError: read_csv() got an unexpected keyword argument 'sheet_name'
+2025-08-17 21:58:53,443 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-17 22:02:59,956 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'sqlite'
+2025-08-17 22:02:59,987 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-17 22:02:59,987 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-11.csv
+2025-08-17 22:02:59,988 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_SALES' LIKE 'SALES'...
+2025-08-17 22:03:00,002 - ETL_Framework - INFO - PTT ORA$PTT_STG_SALES creada para esta sesión.
+2025-08-17 22:03:00,002 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-08-11.csv
+2025-08-17 22:03:00,013 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-11.csv' con estado 'FAILED'.
+2025-08-17 22:03:00,013 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-08-11.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 20, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:03:00,016 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 22:03:00,018 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 22:03:00,027 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-14_nulls.csv' con estado 'FAILED'.
+2025-08-17 22:03:00,027 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-08-14_nulls.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 20, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:03:00,028 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-10-26.csv
+2025-08-17 22:03:00,029 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-10-26.csv
+2025-08-17 22:03:00,040 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-10-26.csv' con estado 'FAILED'.
+2025-08-17 22:03:00,040 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-10-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 20, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:03:00,041 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-11-26.csv
+2025-08-17 22:03:00,043 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-11-26.csv
+2025-08-17 22:03:00,056 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-11-26.csv' con estado 'FAILED'.
+2025-08-17 22:03:00,056 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 20, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:03:00,057 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 22:03:00,059 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 22:03:00,068 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2026-11-26.csv' con estado 'FAILED'.
+2025-08-17 22:03:00,068 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2026-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 20, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:03:00,069 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2027-11-26.csv
+2025-08-17 22:03:00,071 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2027-11-26.csv
+2025-08-17 22:03:00,081 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2027-11-26.csv' con estado 'FAILED'.
+2025-08-17 22:03:00,081 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2027-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 20, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:03:00,083 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-17 22:17:52,816 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'sqlite'
+2025-08-17 22:17:52,847 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-17 22:17:52,847 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-11.csv
+2025-08-17 22:17:52,848 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_SALES' LIKE 'SALES'...
+2025-08-17 22:17:52,861 - ETL_Framework - INFO - PTT ORA$PTT_STG_SALES creada para esta sesión.
+2025-08-17 22:17:52,861 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-08-11.csv
+2025-08-17 22:17:52,872 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-11.csv' con estado 'FAILED'.
+2025-08-17 22:17:52,872 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-08-11.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 85, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:17:52,875 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 22:17:52,877 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 22:17:52,888 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-14_nulls.csv' con estado 'FAILED'.
+2025-08-17 22:17:52,888 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-08-14_nulls.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 85, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:17:52,888 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-10-26.csv
+2025-08-17 22:17:52,890 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-10-26.csv
+2025-08-17 22:17:52,901 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-10-26.csv' con estado 'FAILED'.
+2025-08-17 22:17:52,901 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-10-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 85, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:17:52,902 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-11-26.csv
+2025-08-17 22:17:52,903 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-11-26.csv
+2025-08-17 22:17:52,914 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-11-26.csv' con estado 'FAILED'.
+2025-08-17 22:17:52,914 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 85, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:17:52,915 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 22:17:52,916 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 22:17:52,928 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2026-11-26.csv' con estado 'FAILED'.
+2025-08-17 22:17:52,928 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2026-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 85, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:17:52,929 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2027-11-26.csv
+2025-08-17 22:17:52,931 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2027-11-26.csv
+2025-08-17 22:17:52,941 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2027-11-26.csv' con estado 'FAILED'.
+2025-08-17 22:17:52,941 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2027-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 85, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:17:52,944 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-17 22:18:17,479 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'sqlite'
+2025-08-17 22:18:17,509 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-17 22:18:17,509 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-11.csv
+2025-08-17 22:18:17,510 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_SALES' LIKE 'SALES'...
+2025-08-17 22:18:17,523 - ETL_Framework - INFO - PTT ORA$PTT_STG_SALES creada para esta sesión.
+2025-08-17 22:18:17,523 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-08-11.csv
+2025-08-17 22:18:17,535 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-11.csv' con estado 'FAILED'.
+2025-08-17 22:18:17,535 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-08-11.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 85, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:18:17,538 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 22:18:17,541 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 22:18:17,552 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-14_nulls.csv' con estado 'FAILED'.
+2025-08-17 22:18:17,552 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-08-14_nulls.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 85, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:18:17,553 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-10-26.csv
+2025-08-17 22:18:17,555 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-10-26.csv
+2025-08-17 22:18:17,566 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-10-26.csv' con estado 'FAILED'.
+2025-08-17 22:18:17,566 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-10-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 85, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:18:17,567 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-11-26.csv
+2025-08-17 22:18:17,569 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-11-26.csv
+2025-08-17 22:18:17,578 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-11-26.csv' con estado 'FAILED'.
+2025-08-17 22:18:17,578 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 85, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:18:17,578 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 22:18:17,580 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 22:18:17,591 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2026-11-26.csv' con estado 'FAILED'.
+2025-08-17 22:18:17,591 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2026-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 85, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:18:17,592 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2027-11-26.csv
+2025-08-17 22:18:17,594 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2027-11-26.csv
+2025-08-17 22:18:17,605 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2027-11-26.csv' con estado 'FAILED'.
+2025-08-17 22:18:17,605 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2027-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 85, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:18:17,608 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-17 22:24:38,156 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'sqlite'
+2025-08-17 22:24:38,185 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-17 22:24:38,186 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-11.csv
+2025-08-17 22:24:38,186 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_SALES' LIKE 'SALES'...
+2025-08-17 22:24:38,200 - ETL_Framework - INFO - PTT ORA$PTT_STG_SALES creada para esta sesión.
+2025-08-17 22:24:38,200 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-08-11.csv
+2025-08-17 22:24:38,212 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-11.csv' con estado 'FAILED'.
+2025-08-17 22:24:38,212 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-08-11.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 85, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:24:38,215 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 22:24:38,218 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 22:24:38,228 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-14_nulls.csv' con estado 'FAILED'.
+2025-08-17 22:24:38,228 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-08-14_nulls.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 85, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:24:38,229 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-10-26.csv
+2025-08-17 22:24:38,231 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-10-26.csv
+2025-08-17 22:24:38,241 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-10-26.csv' con estado 'FAILED'.
+2025-08-17 22:24:38,241 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-10-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 85, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:24:38,242 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-11-26.csv
+2025-08-17 22:24:38,245 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-11-26.csv
+2025-08-17 22:24:38,256 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-11-26.csv' con estado 'FAILED'.
+2025-08-17 22:24:38,256 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 85, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:24:38,257 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 22:24:38,259 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 22:24:38,272 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2026-11-26.csv' con estado 'FAILED'.
+2025-08-17 22:24:38,272 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2026-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 85, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:24:38,273 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2027-11-26.csv
+2025-08-17 22:24:38,275 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2027-11-26.csv
+2025-08-17 22:24:38,286 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2027-11-26.csv' con estado 'FAILED'.
+2025-08-17 22:24:38,286 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2027-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    good_df, bad_df = processor.transform(df)
+                      ~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 21, in transform
+    return self.transformer.transform(df)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/transformer.py", line 85, in transform
+    good, bad = self.validator.split_good_bad(processed_df)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/processing/validator.py", line 14, in split_good_bad
+    mask = df[self.required].notna().all(axis=1)
+           ~~^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/frame.py", line 4113, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['sale_id', 'product_name'], dtype='object')] are in the [columns]"
+2025-08-17 22:24:38,288 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-17 22:54:11,130 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'sqlite'
+2025-08-17 22:58:45,770 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'sqlite'
+2025-08-17 22:58:45,800 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-17 22:58:45,800 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-11.csv
+2025-08-17 22:58:45,801 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_SALES' LIKE 'SALES'...
+2025-08-17 22:58:45,815 - ETL_Framework - INFO - PTT ORA$PTT_STG_SALES creada para esta sesión.
+2025-08-17 22:58:45,825 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-11.csv' con estado 'FAILED'.
+2025-08-17 22:58:45,825 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-08-11.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 31, in read_batches
+    reader: BaseReader = self.reader_factory(file_path, self.schema_cfg, self.logger)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 22, in factory
+    return CsvReader(path, schema_cfg, logger)
+TypeError: CsvReader.__init__() takes 2 positional arguments but 4 were given
+2025-08-17 22:58:45,826 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 22:58:45,840 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-14_nulls.csv' con estado 'FAILED'.
+2025-08-17 22:58:45,840 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-08-14_nulls.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 31, in read_batches
+    reader: BaseReader = self.reader_factory(file_path, self.schema_cfg, self.logger)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 22, in factory
+    return CsvReader(path, schema_cfg, logger)
+TypeError: CsvReader.__init__() takes 2 positional arguments but 4 were given
+2025-08-17 22:58:45,840 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-10-26.csv
+2025-08-17 22:58:45,851 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-10-26.csv' con estado 'FAILED'.
+2025-08-17 22:58:45,851 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-10-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 31, in read_batches
+    reader: BaseReader = self.reader_factory(file_path, self.schema_cfg, self.logger)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 22, in factory
+    return CsvReader(path, schema_cfg, logger)
+TypeError: CsvReader.__init__() takes 2 positional arguments but 4 were given
+2025-08-17 22:58:45,851 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-11-26.csv
+2025-08-17 22:58:45,862 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-11-26.csv' con estado 'FAILED'.
+2025-08-17 22:58:45,862 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 31, in read_batches
+    reader: BaseReader = self.reader_factory(file_path, self.schema_cfg, self.logger)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 22, in factory
+    return CsvReader(path, schema_cfg, logger)
+TypeError: CsvReader.__init__() takes 2 positional arguments but 4 were given
+2025-08-17 22:58:45,863 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 22:58:45,874 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2026-11-26.csv' con estado 'FAILED'.
+2025-08-17 22:58:45,874 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2026-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 31, in read_batches
+    reader: BaseReader = self.reader_factory(file_path, self.schema_cfg, self.logger)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 22, in factory
+    return CsvReader(path, schema_cfg, logger)
+TypeError: CsvReader.__init__() takes 2 positional arguments but 4 were given
+2025-08-17 22:58:45,874 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2027-11-26.csv
+2025-08-17 22:58:45,885 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2027-11-26.csv' con estado 'FAILED'.
+2025-08-17 22:58:45,885 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2027-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 31, in read_batches
+    reader: BaseReader = self.reader_factory(file_path, self.schema_cfg, self.logger)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 22, in factory
+    return CsvReader(path, schema_cfg, logger)
+TypeError: CsvReader.__init__() takes 2 positional arguments but 4 were given
+2025-08-17 22:58:45,887 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-17 23:01:59,766 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'sqlite'
+2025-08-17 23:01:59,795 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-17 23:01:59,796 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-11.csv
+2025-08-17 23:01:59,796 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_SALES' LIKE 'SALES'...
+2025-08-17 23:01:59,813 - ETL_Framework - INFO - PTT ORA$PTT_STG_SALES creada para esta sesión.
+2025-08-17 23:01:59,813 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-08-11.csv
+2025-08-17 23:01:59,824 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-11.csv' con estado 'FAILED'.
+2025-08-17 23:01:59,824 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-08-11.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 32, in read_batches
+    for df in reader.read():
+              ~~~~~~~~~~~^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/readers/csv_reader.py", line 39, in read
+    df = pd.read_csv(
+        self.path,
+    ...<10 lines>...
+        engine="python",  # más tolerante para separadores/escape
+    )
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 1898, in _make_engine
+    return mapping[engine](f, **self.options)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/python_parser.py", line 166, in __init__
+    if len(self.decimal) != 1:
+       ~~~^^^^^^^^^^^^^^
+TypeError: object of type 'NoneType' has no len()
+2025-08-17 23:01:59,826 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 23:01:59,829 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 23:01:59,839 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-14_nulls.csv' con estado 'FAILED'.
+2025-08-17 23:01:59,839 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-08-14_nulls.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 32, in read_batches
+    for df in reader.read():
+              ~~~~~~~~~~~^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/readers/csv_reader.py", line 39, in read
+    df = pd.read_csv(
+        self.path,
+    ...<10 lines>...
+        engine="python",  # más tolerante para separadores/escape
+    )
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 1898, in _make_engine
+    return mapping[engine](f, **self.options)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/python_parser.py", line 166, in __init__
+    if len(self.decimal) != 1:
+       ~~~^^^^^^^^^^^^^^
+TypeError: object of type 'NoneType' has no len()
+2025-08-17 23:01:59,840 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-10-26.csv
+2025-08-17 23:01:59,842 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-10-26.csv
+2025-08-17 23:01:59,849 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-10-26.csv' con estado 'FAILED'.
+2025-08-17 23:01:59,849 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-10-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 32, in read_batches
+    for df in reader.read():
+              ~~~~~~~~~~~^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/readers/csv_reader.py", line 39, in read
+    df = pd.read_csv(
+        self.path,
+    ...<10 lines>...
+        engine="python",  # más tolerante para separadores/escape
+    )
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 1898, in _make_engine
+    return mapping[engine](f, **self.options)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/python_parser.py", line 166, in __init__
+    if len(self.decimal) != 1:
+       ~~~^^^^^^^^^^^^^^
+TypeError: object of type 'NoneType' has no len()
+2025-08-17 23:01:59,850 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-11-26.csv
+2025-08-17 23:01:59,851 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-11-26.csv
+2025-08-17 23:01:59,860 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-11-26.csv' con estado 'FAILED'.
+2025-08-17 23:01:59,860 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 32, in read_batches
+    for df in reader.read():
+              ~~~~~~~~~~~^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/readers/csv_reader.py", line 39, in read
+    df = pd.read_csv(
+        self.path,
+    ...<10 lines>...
+        engine="python",  # más tolerante para separadores/escape
+    )
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 1898, in _make_engine
+    return mapping[engine](f, **self.options)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/python_parser.py", line 166, in __init__
+    if len(self.decimal) != 1:
+       ~~~^^^^^^^^^^^^^^
+TypeError: object of type 'NoneType' has no len()
+2025-08-17 23:01:59,861 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 23:01:59,863 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 23:01:59,873 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2026-11-26.csv' con estado 'FAILED'.
+2025-08-17 23:01:59,873 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2026-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 32, in read_batches
+    for df in reader.read():
+              ~~~~~~~~~~~^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/readers/csv_reader.py", line 39, in read
+    df = pd.read_csv(
+        self.path,
+    ...<10 lines>...
+        engine="python",  # más tolerante para separadores/escape
+    )
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 1898, in _make_engine
+    return mapping[engine](f, **self.options)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/python_parser.py", line 166, in __init__
+    if len(self.decimal) != 1:
+       ~~~^^^^^^^^^^^^^^
+TypeError: object of type 'NoneType' has no len()
+2025-08-17 23:01:59,874 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2027-11-26.csv
+2025-08-17 23:01:59,876 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2027-11-26.csv
+2025-08-17 23:01:59,886 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2027-11-26.csv' con estado 'FAILED'.
+2025-08-17 23:01:59,886 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2027-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 32, in read_batches
+    for df in reader.read():
+              ~~~~~~~~~~~^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/readers/csv_reader.py", line 39, in read
+    df = pd.read_csv(
+        self.path,
+    ...<10 lines>...
+        engine="python",  # más tolerante para separadores/escape
+    )
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/readers.py", line 1898, in _make_engine
+    return mapping[engine](f, **self.options)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/pandas/io/parsers/python_parser.py", line 166, in __init__
+    if len(self.decimal) != 1:
+       ~~~^^^^^^^^^^^^^^
+TypeError: object of type 'NoneType' has no len()
+2025-08-17 23:01:59,889 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-17 23:03:21,112 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'sqlite'
+2025-08-17 23:03:21,143 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-17 23:03:21,144 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-11.csv
+2025-08-17 23:03:21,144 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_SALES' LIKE 'SALES'...
+2025-08-17 23:03:21,159 - ETL_Framework - INFO - PTT ORA$PTT_STG_SALES creada para esta sesión.
+2025-08-17 23:03:21,160 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-08-11.csv
+2025-08-17 23:03:21,167 - ETL_Framework - INFO - Insertando en bloque 4 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:03:21,170 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_sales_data.sql
+2025-08-17 23:03:21,170 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_SALES...
+2025-08-17 23:03:21,187 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-11.csv' con estado 'FAILED'.
+2025-08-17 23:03:21,187 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-08-11.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 56, in run
+    repo.execute_merge_from_file(sql_path, staging_table)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/database/oracle_ptt_repository.py", line 94, in execute_merge_from_file
+    cur.execute(sql_script)
+    ~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/oracledb/cursor.py", line 714, in execute
+    impl.execute(self)
+    ~~~~~~~~~~~~^^^^^^
+  File "src/oracledb/impl/thin/cursor.pyx", line 277, in oracledb.thin_impl.ThinCursorImpl.execute
+  File "src/oracledb/impl/thin/protocol.pyx", line 482, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 483, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 475, in oracledb.thin_impl.Protocol._process_message
+  File "src/oracledb/impl/thin/messages/base.pyx", line 102, in oracledb.thin_impl.Message._check_and_raise_exception
+oracledb.exceptions.IntegrityError: ORA-01400: cannot insert NULL into ("SYSTEM"."SALES"."SALES_PK")
+Help: https://docs.oracle.com/error-help/db/ora-01400/
+2025-08-17 23:03:21,189 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 23:03:21,192 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 23:03:21,197 - ETL_Framework - INFO - Insertando en bloque 6 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:03:21,205 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-14_nulls.csv' con estado 'FAILED'.
+2025-08-17 23:03:21,205 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-08-14_nulls.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 52, in run
+    repo.bulk_insert_to_staging(good_df, staging_table)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/database/oracle_ptt_repository.py", line 83, in bulk_insert_to_staging
+    cur.executemany(sql, rows)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/oracledb/cursor.py", line 774, in executemany
+    self._impl.executemany(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        self, num_execs, bool(batcherrors), bool(arraydmlrowcounts)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "src/oracledb/impl/thin/cursor.pyx", line 317, in oracledb.thin_impl.ThinCursorImpl.executemany
+  File "src/oracledb/impl/thin/protocol.pyx", line 482, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 483, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 451, in oracledb.thin_impl.Protocol._process_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 425, in oracledb.thin_impl.Protocol._process_message
+  File "src/oracledb/impl/thin/messages/base.pyx", line 764, in oracledb.thin_impl.Message.send
+  File "src/oracledb/impl/thin/messages/execute.pyx", line 270, in oracledb.thin_impl.ExecuteMessage._write_message
+  File "src/oracledb/impl/thin/messages/execute.pyx", line 202, in oracledb.thin_impl.ExecuteMessage._write_execute_message
+  File "src/oracledb/impl/thin/messages/base.pyx", line 936, in oracledb.thin_impl.MessageWithData._write_bind_params
+  File "src/oracledb/impl/thin/messages/base.pyx", line 1511, in oracledb.thin_impl.MessageWithData._write_bind_params_row
+  File "src/oracledb/impl/thin/messages/base.pyx", line 1436, in oracledb.thin_impl.MessageWithData._write_bind_params_column
+  File "src/oracledb/impl/base/buffer.pyx", line 686, in oracledb.base_impl.Buffer.write_oracle_number
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/oracledb/errors.py", line 199, in _raise_err
+    raise error.exc_type(error) from cause
+oracledb.exceptions.DatabaseError: DPY-4004: invalid number
+2025-08-17 23:03:21,207 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-10-26.csv
+2025-08-17 23:03:21,209 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-10-26.csv
+2025-08-17 23:03:21,213 - ETL_Framework - INFO - Insertando en bloque 4 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:03:21,214 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_sales_data.sql
+2025-08-17 23:03:21,214 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_SALES...
+2025-08-17 23:03:21,221 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-10-26.csv' con estado 'FAILED'.
+2025-08-17 23:03:21,221 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-10-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 56, in run
+    repo.execute_merge_from_file(sql_path, staging_table)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/database/oracle_ptt_repository.py", line 94, in execute_merge_from_file
+    cur.execute(sql_script)
+    ~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/oracledb/cursor.py", line 714, in execute
+    impl.execute(self)
+    ~~~~~~~~~~~~^^^^^^
+  File "src/oracledb/impl/thin/cursor.pyx", line 277, in oracledb.thin_impl.ThinCursorImpl.execute
+  File "src/oracledb/impl/thin/protocol.pyx", line 482, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 483, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 475, in oracledb.thin_impl.Protocol._process_message
+  File "src/oracledb/impl/thin/messages/base.pyx", line 102, in oracledb.thin_impl.Message._check_and_raise_exception
+oracledb.exceptions.IntegrityError: ORA-01400: cannot insert NULL into ("SYSTEM"."SALES"."SALES_PK")
+Help: https://docs.oracle.com/error-help/db/ora-01400/
+2025-08-17 23:03:21,222 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-11-26.csv
+2025-08-17 23:03:21,224 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-11-26.csv
+2025-08-17 23:03:21,228 - ETL_Framework - INFO - Insertando en bloque 2 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:03:21,228 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_sales_data.sql
+2025-08-17 23:03:21,228 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_SALES...
+2025-08-17 23:03:21,238 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-11-26.csv' con estado 'FAILED'.
+2025-08-17 23:03:21,238 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 56, in run
+    repo.execute_merge_from_file(sql_path, staging_table)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/database/oracle_ptt_repository.py", line 94, in execute_merge_from_file
+    cur.execute(sql_script)
+    ~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/oracledb/cursor.py", line 714, in execute
+    impl.execute(self)
+    ~~~~~~~~~~~~^^^^^^
+  File "src/oracledb/impl/thin/cursor.pyx", line 277, in oracledb.thin_impl.ThinCursorImpl.execute
+  File "src/oracledb/impl/thin/protocol.pyx", line 482, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 483, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 475, in oracledb.thin_impl.Protocol._process_message
+  File "src/oracledb/impl/thin/messages/base.pyx", line 102, in oracledb.thin_impl.Message._check_and_raise_exception
+oracledb.exceptions.IntegrityError: ORA-01400: cannot insert NULL into ("SYSTEM"."SALES"."SALES_PK")
+Help: https://docs.oracle.com/error-help/db/ora-01400/
+2025-08-17 23:03:21,239 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 23:03:21,241 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 23:03:21,246 - ETL_Framework - INFO - Insertando en bloque 5 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:03:21,256 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2026-11-26.csv' con estado 'FAILED'.
+2025-08-17 23:03:21,256 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2026-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 52, in run
+    repo.bulk_insert_to_staging(good_df, staging_table)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/database/oracle_ptt_repository.py", line 83, in bulk_insert_to_staging
+    cur.executemany(sql, rows)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/oracledb/cursor.py", line 774, in executemany
+    self._impl.executemany(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        self, num_execs, bool(batcherrors), bool(arraydmlrowcounts)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "src/oracledb/impl/thin/cursor.pyx", line 317, in oracledb.thin_impl.ThinCursorImpl.executemany
+  File "src/oracledb/impl/thin/protocol.pyx", line 482, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 483, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 475, in oracledb.thin_impl.Protocol._process_message
+  File "src/oracledb/impl/thin/messages/base.pyx", line 102, in oracledb.thin_impl.Message._check_and_raise_exception
+oracledb.exceptions.DatabaseError: ORA-01861: literal does not match format string
+Help: https://docs.oracle.com/error-help/db/ora-01861/
+2025-08-17 23:03:21,257 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2027-11-26.csv
+2025-08-17 23:03:21,259 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2027-11-26.csv
+2025-08-17 23:03:21,263 - ETL_Framework - INFO - Insertando en bloque 4 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:03:21,263 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_sales_data.sql
+2025-08-17 23:03:21,263 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_SALES...
+2025-08-17 23:03:21,273 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2027-11-26.csv' con estado 'FAILED'.
+2025-08-17 23:03:21,273 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2027-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 56, in run
+    repo.execute_merge_from_file(sql_path, staging_table)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/database/oracle_ptt_repository.py", line 94, in execute_merge_from_file
+    cur.execute(sql_script)
+    ~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/oracledb/cursor.py", line 714, in execute
+    impl.execute(self)
+    ~~~~~~~~~~~~^^^^^^
+  File "src/oracledb/impl/thin/cursor.pyx", line 277, in oracledb.thin_impl.ThinCursorImpl.execute
+  File "src/oracledb/impl/thin/protocol.pyx", line 482, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 483, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 475, in oracledb.thin_impl.Protocol._process_message
+  File "src/oracledb/impl/thin/messages/base.pyx", line 102, in oracledb.thin_impl.Message._check_and_raise_exception
+oracledb.exceptions.IntegrityError: ORA-01400: cannot insert NULL into ("SYSTEM"."SALES"."SALES_PK")
+Help: https://docs.oracle.com/error-help/db/ora-01400/
+2025-08-17 23:03:24,436 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-17 23:05:54,581 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'sqlite'
+2025-08-17 23:05:54,611 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-17 23:05:54,612 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-11.csv
+2025-08-17 23:05:54,612 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_SALES' LIKE 'SALES'...
+2025-08-17 23:05:54,628 - ETL_Framework - INFO - PTT ORA$PTT_STG_SALES creada para esta sesión.
+2025-08-17 23:05:54,628 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-08-11.csv
+2025-08-17 23:05:54,635 - ETL_Framework - INFO - Insertando en bloque 4 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:05:54,637 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_sales_data.sql
+2025-08-17 23:05:54,637 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_SALES...
+2025-08-17 23:05:54,645 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 4 filas afectadas.
+2025-08-17 23:05:54,648 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-17 23:05:54,656 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-11.csv' con estado 'SUCCESS'.
+2025-08-17 23:05:54,656 - ETL_Framework - INFO - Archivo sales_europe_2025-08-11.csv procesado. OK: 4, BAD: 0
+2025-08-17 23:05:54,656 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 23:05:54,659 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 23:05:54,664 - ETL_Framework - INFO - Insertando en bloque 6 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:05:54,673 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-14_nulls.csv' con estado 'FAILED'.
+2025-08-17 23:05:54,673 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-08-14_nulls.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 52, in run
+    repo.bulk_insert_to_staging(good_df, staging_table)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/database/oracle_ptt_repository.py", line 83, in bulk_insert_to_staging
+    cur.executemany(sql, rows)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/oracledb/cursor.py", line 774, in executemany
+    self._impl.executemany(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        self, num_execs, bool(batcherrors), bool(arraydmlrowcounts)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "src/oracledb/impl/thin/cursor.pyx", line 317, in oracledb.thin_impl.ThinCursorImpl.executemany
+  File "src/oracledb/impl/thin/protocol.pyx", line 482, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 483, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 451, in oracledb.thin_impl.Protocol._process_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 425, in oracledb.thin_impl.Protocol._process_message
+  File "src/oracledb/impl/thin/messages/base.pyx", line 764, in oracledb.thin_impl.Message.send
+  File "src/oracledb/impl/thin/messages/execute.pyx", line 270, in oracledb.thin_impl.ExecuteMessage._write_message
+  File "src/oracledb/impl/thin/messages/execute.pyx", line 202, in oracledb.thin_impl.ExecuteMessage._write_execute_message
+  File "src/oracledb/impl/thin/messages/base.pyx", line 936, in oracledb.thin_impl.MessageWithData._write_bind_params
+  File "src/oracledb/impl/thin/messages/base.pyx", line 1511, in oracledb.thin_impl.MessageWithData._write_bind_params_row
+  File "src/oracledb/impl/thin/messages/base.pyx", line 1436, in oracledb.thin_impl.MessageWithData._write_bind_params_column
+  File "src/oracledb/impl/base/buffer.pyx", line 686, in oracledb.base_impl.Buffer.write_oracle_number
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/oracledb/errors.py", line 199, in _raise_err
+    raise error.exc_type(error) from cause
+oracledb.exceptions.DatabaseError: DPY-4004: invalid number
+2025-08-17 23:05:54,676 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-10-26.csv
+2025-08-17 23:05:54,678 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-10-26.csv
+2025-08-17 23:05:54,682 - ETL_Framework - INFO - Insertando en bloque 4 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:05:54,682 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_sales_data.sql
+2025-08-17 23:05:54,682 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_SALES...
+2025-08-17 23:05:54,683 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 4 filas afectadas.
+2025-08-17 23:05:54,686 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-17 23:05:54,696 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-10-26.csv' con estado 'SUCCESS'.
+2025-08-17 23:05:54,696 - ETL_Framework - INFO - Archivo sales_europe_2025-10-26.csv procesado. OK: 4, BAD: 0
+2025-08-17 23:05:54,696 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-11-26.csv
+2025-08-17 23:05:54,698 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-11-26.csv
+2025-08-17 23:05:54,702 - ETL_Framework - INFO - Insertando en bloque 2 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:05:54,703 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_sales_data.sql
+2025-08-17 23:05:54,703 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_SALES...
+2025-08-17 23:05:54,703 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 2 filas afectadas.
+2025-08-17 23:05:54,706 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-17 23:05:54,716 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-11-26.csv' con estado 'SUCCESS'.
+2025-08-17 23:05:54,716 - ETL_Framework - INFO - Archivo sales_europe_2025-11-26.csv procesado. OK: 2, BAD: 0
+2025-08-17 23:05:54,716 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 23:05:54,718 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 23:05:54,723 - ETL_Framework - INFO - Insertando en bloque 5 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:05:54,732 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2026-11-26.csv' con estado 'FAILED'.
+2025-08-17 23:05:54,732 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2026-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 52, in run
+    repo.bulk_insert_to_staging(good_df, staging_table)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/database/oracle_ptt_repository.py", line 83, in bulk_insert_to_staging
+    cur.executemany(sql, rows)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/oracledb/cursor.py", line 774, in executemany
+    self._impl.executemany(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        self, num_execs, bool(batcherrors), bool(arraydmlrowcounts)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "src/oracledb/impl/thin/cursor.pyx", line 317, in oracledb.thin_impl.ThinCursorImpl.executemany
+  File "src/oracledb/impl/thin/protocol.pyx", line 482, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 483, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 475, in oracledb.thin_impl.Protocol._process_message
+  File "src/oracledb/impl/thin/messages/base.pyx", line 102, in oracledb.thin_impl.Message._check_and_raise_exception
+oracledb.exceptions.DatabaseError: ORA-01861: literal does not match format string
+Help: https://docs.oracle.com/error-help/db/ora-01861/
+2025-08-17 23:05:54,733 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2027-11-26.csv
+2025-08-17 23:05:54,735 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2027-11-26.csv
+2025-08-17 23:05:54,739 - ETL_Framework - INFO - Insertando en bloque 4 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:05:54,739 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_sales_data.sql
+2025-08-17 23:05:54,739 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_SALES...
+2025-08-17 23:05:54,740 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 4 filas afectadas.
+2025-08-17 23:05:54,743 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-17 23:05:54,751 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2027-11-26.csv' con estado 'SUCCESS'.
+2025-08-17 23:05:54,751 - ETL_Framework - INFO - Archivo sales_europe_2027-11-26.csv procesado. OK: 4, BAD: 0
+2025-08-17 23:05:54,753 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-17 23:09:26,668 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'sqlite'
+2025-08-17 23:09:26,702 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-17 23:09:26,702 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 23:09:26,703 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_SALES' LIKE 'SALES'...
+2025-08-17 23:09:26,720 - ETL_Framework - INFO - PTT ORA$PTT_STG_SALES creada para esta sesión.
+2025-08-17 23:09:26,720 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 23:09:26,732 - ETL_Framework - INFO - Insertando en bloque 5 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:09:26,741 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-14_nulls.csv' con estado 'FAILED'.
+2025-08-17 23:09:26,741 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-08-14_nulls.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 52, in run
+    repo.bulk_insert_to_staging(good_df, staging_table)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/database/oracle_ptt_repository.py", line 83, in bulk_insert_to_staging
+    cur.executemany(sql, rows)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/oracledb/cursor.py", line 774, in executemany
+    self._impl.executemany(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        self, num_execs, bool(batcherrors), bool(arraydmlrowcounts)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "src/oracledb/impl/thin/cursor.pyx", line 317, in oracledb.thin_impl.ThinCursorImpl.executemany
+  File "src/oracledb/impl/thin/protocol.pyx", line 482, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 483, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 451, in oracledb.thin_impl.Protocol._process_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 425, in oracledb.thin_impl.Protocol._process_message
+  File "src/oracledb/impl/thin/messages/base.pyx", line 764, in oracledb.thin_impl.Message.send
+  File "src/oracledb/impl/thin/messages/execute.pyx", line 270, in oracledb.thin_impl.ExecuteMessage._write_message
+  File "src/oracledb/impl/thin/messages/execute.pyx", line 202, in oracledb.thin_impl.ExecuteMessage._write_execute_message
+  File "src/oracledb/impl/thin/messages/base.pyx", line 936, in oracledb.thin_impl.MessageWithData._write_bind_params
+  File "src/oracledb/impl/thin/messages/base.pyx", line 1511, in oracledb.thin_impl.MessageWithData._write_bind_params_row
+  File "src/oracledb/impl/thin/messages/base.pyx", line 1436, in oracledb.thin_impl.MessageWithData._write_bind_params_column
+  File "src/oracledb/impl/base/buffer.pyx", line 686, in oracledb.base_impl.Buffer.write_oracle_number
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/oracledb/errors.py", line 199, in _raise_err
+    raise error.exc_type(error) from cause
+oracledb.exceptions.DatabaseError: DPY-4004: invalid number
+2025-08-17 23:09:26,743 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 23:09:26,747 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 23:09:26,756 - ETL_Framework - INFO - Insertando en bloque 5 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:09:26,758 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_sales_data.sql
+2025-08-17 23:09:26,758 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_SALES...
+2025-08-17 23:09:26,764 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 5 filas afectadas.
+2025-08-17 23:09:26,768 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-17 23:09:26,776 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2026-11-26.csv' con estado 'SUCCESS'.
+2025-08-17 23:09:26,776 - ETL_Framework - INFO - Archivo sales_europe_2026-11-26.csv procesado. OK: 5, BAD: 0
+2025-08-17 23:09:26,779 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-17 23:11:25,255 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'sqlite'
+2025-08-17 23:11:25,293 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-17 23:11:25,293 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-11.csv
+2025-08-17 23:11:25,294 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_SALES' LIKE 'SALES'...
+2025-08-17 23:11:25,310 - ETL_Framework - INFO - PTT ORA$PTT_STG_SALES creada para esta sesión.
+2025-08-17 23:11:25,310 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-08-11.csv
+2025-08-17 23:11:25,321 - ETL_Framework - INFO - Insertando en bloque 4 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:11:25,323 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_sales_data.sql
+2025-08-17 23:11:25,323 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_SALES...
+2025-08-17 23:11:25,329 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 4 filas afectadas.
+2025-08-17 23:11:25,332 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-17 23:11:25,341 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-11.csv' con estado 'SUCCESS'.
+2025-08-17 23:11:25,341 - ETL_Framework - INFO - Archivo sales_europe_2025-08-11.csv procesado. OK: 4, BAD: 0
+2025-08-17 23:11:25,341 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 23:11:25,345 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 23:11:25,354 - ETL_Framework - INFO - Insertando en bloque 5 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:11:25,363 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-14_nulls.csv' con estado 'FAILED'.
+2025-08-17 23:11:25,363 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-08-14_nulls.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 52, in run
+    repo.bulk_insert_to_staging(good_df, staging_table)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/database/oracle_ptt_repository.py", line 83, in bulk_insert_to_staging
+    cur.executemany(sql, rows)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/oracledb/cursor.py", line 774, in executemany
+    self._impl.executemany(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        self, num_execs, bool(batcherrors), bool(arraydmlrowcounts)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "src/oracledb/impl/thin/cursor.pyx", line 317, in oracledb.thin_impl.ThinCursorImpl.executemany
+  File "src/oracledb/impl/thin/protocol.pyx", line 482, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 483, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 451, in oracledb.thin_impl.Protocol._process_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 425, in oracledb.thin_impl.Protocol._process_message
+  File "src/oracledb/impl/thin/messages/base.pyx", line 764, in oracledb.thin_impl.Message.send
+  File "src/oracledb/impl/thin/messages/execute.pyx", line 270, in oracledb.thin_impl.ExecuteMessage._write_message
+  File "src/oracledb/impl/thin/messages/execute.pyx", line 202, in oracledb.thin_impl.ExecuteMessage._write_execute_message
+  File "src/oracledb/impl/thin/messages/base.pyx", line 936, in oracledb.thin_impl.MessageWithData._write_bind_params
+  File "src/oracledb/impl/thin/messages/base.pyx", line 1511, in oracledb.thin_impl.MessageWithData._write_bind_params_row
+  File "src/oracledb/impl/thin/messages/base.pyx", line 1436, in oracledb.thin_impl.MessageWithData._write_bind_params_column
+  File "src/oracledb/impl/base/buffer.pyx", line 686, in oracledb.base_impl.Buffer.write_oracle_number
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/oracledb/errors.py", line 199, in _raise_err
+    raise error.exc_type(error) from cause
+oracledb.exceptions.DatabaseError: DPY-4004: invalid number
+2025-08-17 23:11:25,364 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-10-26.csv
+2025-08-17 23:11:25,366 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-10-26.csv
+2025-08-17 23:11:25,375 - ETL_Framework - INFO - Insertando en bloque 4 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:11:25,375 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_sales_data.sql
+2025-08-17 23:11:25,375 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_SALES...
+2025-08-17 23:11:25,376 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 4 filas afectadas.
+2025-08-17 23:11:25,380 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-17 23:11:25,389 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-10-26.csv' con estado 'SUCCESS'.
+2025-08-17 23:11:25,389 - ETL_Framework - INFO - Archivo sales_europe_2025-10-26.csv procesado. OK: 4, BAD: 0
+2025-08-17 23:11:25,389 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-11-26.csv
+2025-08-17 23:11:25,391 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-11-26.csv
+2025-08-17 23:11:25,397 - ETL_Framework - INFO - Insertando en bloque 2 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:11:25,398 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_sales_data.sql
+2025-08-17 23:11:25,398 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_SALES...
+2025-08-17 23:11:25,398 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 2 filas afectadas.
+2025-08-17 23:11:25,402 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-17 23:11:25,412 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-11-26.csv' con estado 'SUCCESS'.
+2025-08-17 23:11:25,412 - ETL_Framework - INFO - Archivo sales_europe_2025-11-26.csv procesado. OK: 2, BAD: 0
+2025-08-17 23:11:25,412 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 23:11:25,414 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 23:11:25,421 - ETL_Framework - INFO - Insertando en bloque 5 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:11:25,421 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_sales_data.sql
+2025-08-17 23:11:25,421 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_SALES...
+2025-08-17 23:11:25,422 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 5 filas afectadas.
+2025-08-17 23:11:25,425 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-17 23:11:25,435 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2026-11-26.csv' con estado 'SUCCESS'.
+2025-08-17 23:11:25,435 - ETL_Framework - INFO - Archivo sales_europe_2026-11-26.csv procesado. OK: 5, BAD: 0
+2025-08-17 23:11:25,435 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2027-11-26.csv
+2025-08-17 23:11:25,437 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2027-11-26.csv
+2025-08-17 23:11:25,444 - ETL_Framework - INFO - Insertando en bloque 4 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:11:25,445 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_sales_data.sql
+2025-08-17 23:11:25,445 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_SALES...
+2025-08-17 23:11:25,446 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 4 filas afectadas.
+2025-08-17 23:11:25,449 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-17 23:11:25,458 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2027-11-26.csv' con estado 'SUCCESS'.
+2025-08-17 23:11:25,458 - ETL_Framework - INFO - Archivo sales_europe_2027-11-26.csv procesado. OK: 4, BAD: 0
+2025-08-17 23:11:25,460 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-17 23:14:21,057 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'sqlite'
+2025-08-17 23:16:16,262 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'sqlite'
+2025-08-17 23:17:13,186 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'sqlite'
+2025-08-17 23:17:13,221 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-17 23:17:13,221 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-11.csv
+2025-08-17 23:17:13,222 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_SALES' LIKE 'SALES'...
+2025-08-17 23:17:13,236 - ETL_Framework - INFO - PTT ORA$PTT_STG_SALES creada para esta sesión.
+2025-08-17 23:17:13,245 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-11.csv' con estado 'FAILED'.
+2025-08-17 23:17:13,245 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-08-11.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 28, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+TypeError: build_reader_factory.<locals>.factory() missing 2 required positional arguments: 'schema_cfg' and 'logger'
+2025-08-17 23:17:13,246 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 23:17:13,260 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-14_nulls.csv' con estado 'FAILED'.
+2025-08-17 23:17:13,260 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-08-14_nulls.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 28, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+TypeError: build_reader_factory.<locals>.factory() missing 2 required positional arguments: 'schema_cfg' and 'logger'
+2025-08-17 23:17:13,260 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-10-26.csv
+2025-08-17 23:17:13,271 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-10-26.csv' con estado 'FAILED'.
+2025-08-17 23:17:13,271 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-10-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 28, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+TypeError: build_reader_factory.<locals>.factory() missing 2 required positional arguments: 'schema_cfg' and 'logger'
+2025-08-17 23:17:13,272 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-11-26.csv
+2025-08-17 23:17:13,283 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-11-26.csv' con estado 'FAILED'.
+2025-08-17 23:17:13,283 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 28, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+TypeError: build_reader_factory.<locals>.factory() missing 2 required positional arguments: 'schema_cfg' and 'logger'
+2025-08-17 23:17:13,284 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 23:17:13,294 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2026-11-26.csv' con estado 'FAILED'.
+2025-08-17 23:17:13,294 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2026-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 28, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+TypeError: build_reader_factory.<locals>.factory() missing 2 required positional arguments: 'schema_cfg' and 'logger'
+2025-08-17 23:17:13,295 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2027-11-26.csv
+2025-08-17 23:17:13,307 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2027-11-26.csv' con estado 'FAILED'.
+2025-08-17 23:17:13,307 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2027-11-26.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 45, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 28, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+TypeError: build_reader_factory.<locals>.factory() missing 2 required positional arguments: 'schema_cfg' and 'logger'
+2025-08-17 23:17:13,310 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-17 23:18:44,466 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'sqlite'
+2025-08-17 23:18:44,499 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-17 23:18:44,499 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-11.csv
+2025-08-17 23:18:44,500 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_SALES' LIKE 'SALES'...
+2025-08-17 23:18:44,514 - ETL_Framework - INFO - PTT ORA$PTT_STG_SALES creada para esta sesión.
+2025-08-17 23:18:44,514 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-08-11.csv
+2025-08-17 23:18:44,521 - ETL_Framework - INFO - Insertando en bloque 4 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:18:44,523 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_sales_data.sql
+2025-08-17 23:18:44,523 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_SALES...
+2025-08-17 23:18:44,529 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 4 filas afectadas.
+2025-08-17 23:18:44,532 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-17 23:18:44,540 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-11.csv' con estado 'SUCCESS'.
+2025-08-17 23:18:44,541 - ETL_Framework - INFO - Archivo sales_europe_2025-08-11.csv procesado. OK: 4, BAD: 0
+2025-08-17 23:18:44,541 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 23:18:44,543 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-08-14_nulls.csv
+2025-08-17 23:18:44,549 - ETL_Framework - INFO - Insertando en bloque 5 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:18:44,558 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-08-14_nulls.csv' con estado 'FAILED'.
+2025-08-17 23:18:44,558 - ETL_Framework - ERROR - Fallo procesando data/inbox/sales_europe_2025-08-14_nulls.csv:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 52, in run
+    repo.bulk_insert_to_staging(good_df, staging_table)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/database/oracle_ptt_repository.py", line 83, in bulk_insert_to_staging
+    cur.executemany(sql, rows)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/oracledb/cursor.py", line 774, in executemany
+    self._impl.executemany(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        self, num_execs, bool(batcherrors), bool(arraydmlrowcounts)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "src/oracledb/impl/thin/cursor.pyx", line 317, in oracledb.thin_impl.ThinCursorImpl.executemany
+  File "src/oracledb/impl/thin/protocol.pyx", line 482, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 483, in oracledb.thin_impl.Protocol._process_single_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 451, in oracledb.thin_impl.Protocol._process_message
+  File "src/oracledb/impl/thin/protocol.pyx", line 425, in oracledb.thin_impl.Protocol._process_message
+  File "src/oracledb/impl/thin/messages/base.pyx", line 764, in oracledb.thin_impl.Message.send
+  File "src/oracledb/impl/thin/messages/execute.pyx", line 270, in oracledb.thin_impl.ExecuteMessage._write_message
+  File "src/oracledb/impl/thin/messages/execute.pyx", line 202, in oracledb.thin_impl.ExecuteMessage._write_execute_message
+  File "src/oracledb/impl/thin/messages/base.pyx", line 936, in oracledb.thin_impl.MessageWithData._write_bind_params
+  File "src/oracledb/impl/thin/messages/base.pyx", line 1511, in oracledb.thin_impl.MessageWithData._write_bind_params_row
+  File "src/oracledb/impl/thin/messages/base.pyx", line 1436, in oracledb.thin_impl.MessageWithData._write_bind_params_column
+  File "src/oracledb/impl/base/buffer.pyx", line 686, in oracledb.base_impl.Buffer.write_oracle_number
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/.venv/lib64/python3.13/site-packages/oracledb/errors.py", line 199, in _raise_err
+    raise error.exc_type(error) from cause
+oracledb.exceptions.DatabaseError: DPY-4004: invalid number
+2025-08-17 23:18:44,560 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-10-26.csv
+2025-08-17 23:18:44,562 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-10-26.csv
+2025-08-17 23:18:44,567 - ETL_Framework - INFO - Insertando en bloque 4 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:18:44,568 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_sales_data.sql
+2025-08-17 23:18:44,568 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_SALES...
+2025-08-17 23:18:44,569 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 4 filas afectadas.
+2025-08-17 23:18:44,572 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-17 23:18:44,581 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-10-26.csv' con estado 'SUCCESS'.
+2025-08-17 23:18:44,582 - ETL_Framework - INFO - Archivo sales_europe_2025-10-26.csv procesado. OK: 4, BAD: 0
+2025-08-17 23:18:44,582 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2025-11-26.csv
+2025-08-17 23:18:44,583 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2025-11-26.csv
+2025-08-17 23:18:44,588 - ETL_Framework - INFO - Insertando en bloque 2 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:18:44,589 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_sales_data.sql
+2025-08-17 23:18:44,589 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_SALES...
+2025-08-17 23:18:44,589 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 2 filas afectadas.
+2025-08-17 23:18:44,592 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-17 23:18:44,602 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2025-11-26.csv' con estado 'SUCCESS'.
+2025-08-17 23:18:44,602 - ETL_Framework - INFO - Archivo sales_europe_2025-11-26.csv procesado. OK: 2, BAD: 0
+2025-08-17 23:18:44,603 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 23:18:44,604 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2026-11-26.csv
+2025-08-17 23:18:44,609 - ETL_Framework - INFO - Insertando en bloque 5 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:18:44,610 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_sales_data.sql
+2025-08-17 23:18:44,610 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_SALES...
+2025-08-17 23:18:44,611 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 5 filas afectadas.
+2025-08-17 23:18:44,613 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-17 23:18:44,622 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2026-11-26.csv' con estado 'SUCCESS'.
+2025-08-17 23:18:44,622 - ETL_Framework - INFO - Archivo sales_europe_2026-11-26.csv procesado. OK: 5, BAD: 0
+2025-08-17 23:18:44,623 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2027-11-26.csv
+2025-08-17 23:18:44,625 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2027-11-26.csv
+2025-08-17 23:18:44,629 - ETL_Framework - INFO - Insertando en bloque 4 filas en ORA$PTT_STG_SALES...
+2025-08-17 23:18:44,630 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_sales_data.sql
+2025-08-17 23:18:44,630 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_SALES...
+2025-08-17 23:18:44,631 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 4 filas afectadas.
+2025-08-17 23:18:44,633 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-17 23:18:44,642 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2027-11-26.csv' con estado 'SUCCESS'.
+2025-08-17 23:18:44,642 - ETL_Framework - INFO - Archivo sales_europe_2027-11-26.csv procesado. OK: 4, BAD: 0
+2025-08-17 23:18:44,644 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.

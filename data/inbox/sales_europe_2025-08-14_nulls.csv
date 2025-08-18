@@ -1,0 +1,7 @@
+sale_id;product_name;quantity;sale_amount;sale_date
+20001;Laptop Pro X1;5;7500.00;2025-08-14
+20002;Monitor Curvo 34;;8500.50;2025-08-14
+20003;Teclado Mecánico RGB;25;;2025-08-14
+20004;Webcam 4K;15;1275.00;14-Aug-2025
+20005;;50;1250.00;2025-08-15
+20006;Hub USB-C;30;900.00;FECHA_MALA

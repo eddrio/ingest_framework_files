@@ -1,0 +1,2 @@
+sale_id,product_name,quantity,sale_amount,sale_date,md_user_load,md_origin
+20005,,50.0,1250.00,2025-08-15,2025-08-14 16:24:55.044798,sales_europe_2025-08-14_nulls.csv

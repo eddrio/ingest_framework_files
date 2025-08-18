@@ -1,0 +1,38 @@
+
+execution_control:
+  logging:
+    level: INFO
+    log_file: logs/etl.log
+  dead_letter_queue:
+    path: data/dlq/{filename}
+
+file_source:
+  path_pattern: "data/inbox/*"
+  options:
+    sep: ";"
+    encoding: "utf-8"
+    na_values: ["", "NULL", "Null", "NaN", "N/A", "None", "-"]
+  schema:
+    mapping_mode: "lenient"
+    column_mapping: {}   # o quítalo si no mapeas nada
+    thousands: ","
+    decimal: "."
+    date_format: "%Y-%m-%d"
+    columns:
+      sale_id:      { type: string, required: true }
+      product_name: { type: string, required: true }
+      quantity:     { type: int }
+      sale_amount:  { type: decimal }
+      sale_date:    { type: date, format: "%Y-%m-%d" }
+      md_user_load: { type: timestamp }   # timestamp porque tu DDL es TIMESTAMP
+      md_origin:    { type: string }
+      md_hash:      { type: string }
+
+database_target:
+  destination_table: "SALES"
+
+sql_path: "config/sql/merge_sales_data.sql"
+
+state_tracking:
+  method: sqlite
+  db_path: "data/state/state.db"
