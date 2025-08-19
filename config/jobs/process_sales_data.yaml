@@ -7,14 +7,16 @@ execution_control:
     path: data/dlq/{filename}
 
 file_source:
-  path_pattern: "data/inbox/*"
+  path_pattern: "data/inbox/*.csv"
+  format: csv                 # csv | excel | parquet
   options:
     sep: ";"
     encoding: "utf-8"
     na_values: ["", "NULL", "Null", "NaN", "N/A", "None", "-"]
   schema:
     mapping_mode: "lenient"
-    column_mapping: {}   # o quítalo si no mapeas nada
+    column_mapping:
+      "ventas id": sale_id
     thousands: ","
     decimal: "."
     date_format: "%Y-%m-%d"
@@ -36,6 +38,7 @@ sql_path: "config/sql/merge_sales_data.sql"
 state_tracking:
   method: sqlite
   db_path: "data/state/state.db"
+  table_name: "SALES_FILE_TRACKER"
 
 
 transform:

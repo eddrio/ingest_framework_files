@@ -13,6 +13,7 @@ class FileDiscoverer:
         processed: Set[str] = set(already_processed or [])
         for pattern in self._patterns():
             for p in sorted(glob.glob(pattern)):
+                print("Archivo: ", p)
                 if p not in processed:
                     yield Path(p)
 

@@ -2,35 +2,31 @@
 from __future__ import annotations
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import Iterator, Mapping, Any, Dict
+from typing import Dict, Any, Iterator
 from logging import Logger
-import pandas as pd
-
+import pandas as pd  # solo para type hints de read()
 
 class BaseReader(ABC):
     """
-    Contrato para lectores de archivos.
-    Implementaciones: CsvReader, ExcelReader, XlsbReader, ParquetReader, etc.
-
-    Firma estandarizada:
-      __init__(path: Path, schema_cfg: Mapping[str, Any], logger: Logger)
-
-    - schema_cfg puede incluir "_reader_options" con opciones específicas del lector
-      (p.ej. sep, encoding, thousands, decimal...).
+    Clase base para lectores de archivos.
+    - path: ruta del archivo a leer
+    - schema_cfg: configuración del esquema declarativo (tipos, formatos, etc.)
+    - logger: logger de la app
+    - options: dict con opciones específicas del lector (sep, encoding, sheet_name, etc.)
     """
-    def __init__(self, path: Path, schema_cfg: Mapping[str, Any], logger: Logger):
+    def __init__(
+        self,
+        path: Path,
+        schema_cfg: Dict[str, Any],
+        logger: Logger,
+        options: Dict[str, Any] | None = None
+    ) -> None:
         self.path = Path(path)
-        self.schema_cfg: Dict[str, Any] = dict(schema_cfg or {})
+        self.schema_cfg = schema_cfg or {}
         self.logger = logger
-        self.options: Dict[str, Any] = dict(self.schema_cfg.get("_reader_options", {}))
+        self.options: Dict[str, Any] = options or {}
 
     @abstractmethod
     def read(self) -> Iterator[pd.DataFrame]:
-        """Debe renderear uno o más DataFrames (paginado/por hoja/etc.)."""
-        ...
-
-
-# Alias opcional si algún módulo antiguo importaba Reader
-Reader = BaseReader
-
-__all__ = ["BaseReader", "Reader"]
+        """Debe devolver un iterador de DataFrames (uno por batch/hoja)."""
+        raise NotImplementedError

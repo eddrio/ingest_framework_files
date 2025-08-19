@@ -1,10 +1,11 @@
 from __future__ import annotations
 
-from typing import Any, Callable, Iterator
+from typing import Callable, Iterator
 from logging import Logger
 import pandas as pd
 
 from src.data_loader.processing.transformer import Transformer
+from src.data_loader.readers.base import BaseReader
 
 
 class FileProcessor:
@@ -35,8 +36,7 @@ class FileProcessor:
         Crea un reader para file_path y va rindiendo DataFrames (batches).
         """
         self._current_file = file_path
-        # La fábrica debe aceptar (path, schema_cfg, logger)
-        reader: Any = self.reader_factory(file_path, self.schema_cfg, self.logger)
+        reader: BaseReader = self.reader_factory(file_path)
         for df in reader.read():
             yield df
 

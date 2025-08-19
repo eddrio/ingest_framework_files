@@ -25,10 +25,11 @@ class JobController:
         discoverer = FileDiscoverer(fs_cfg.get("path_pattern"))
         processed = self.tracker.get_successfully_processed_files()
         processor = FileProcessor(self.job_cfg, self.logger, reader_factory=self.reader_factory)
-
+        print("HARNES YOUR HOPES IN JUST ONE PERSON",discoverer)
         target_table = self.job_cfg.get("database_target", {}).get("destination_table", "SALES")
 
         with OraclePTTRepository(self.logger) as repo:
+            print("Entro al ORACLEPPT ERPOSITORY")
             for file_path in discoverer.discover(processed):
                 self.logger.info(f"Procesando archivo: {file_path}")
                 total_good = 0

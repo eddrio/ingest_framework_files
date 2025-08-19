@@ -7,10 +7,11 @@ from typing import Iterator, Mapping, Any
 from logging import Logger
 
 class BaseReader(ABC):
-    def __init__(self, path: Path, schema_cfg: Mapping[str, Any], logger: Logger):
+    def __init__(self, path: Path, schema_cfg: Dict[str, Any], logger: Logger, options: Dict[str, Any] | None = None):
         self.path = Path(path)
-        self.schema_cfg = schema_cfg
+        self.schema_cfg = schema_cfg or {}
         self.logger = logger
+        self.options = options or {}
 
     @abstractmethod
     def read(self) -> Iterator[pd.DataFrame]:

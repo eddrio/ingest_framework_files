@@ -1,48 +1,24 @@
+# src/data_loader/readers/csv_reader.py
 from __future__ import annotations
-
-from pathlib import Path
-from typing import Iterator, Dict, Any, Optional
-from logging import Logger
-
+from typing import Iterator, Any, Dict
 import pandas as pd
-
 from src.data_loader.ports.readers import BaseReader
-
+from src.data_loader.utils.schema_types import csv_read_args_from_schema
 
 class CsvReader(BaseReader):
-    """
-    Lector CSV configurable:
-    - Usa 'options' del YAML (sep, encoding, na_values, etc.)
-    - Respeta schema.thousands y schema.decimal
-    """
-
-    def __init__(self, path: Path, schema_cfg: Dict, logger: Logger, **reader_options: Any) -> None:
-        self.path = path
-        self.schema = schema_cfg or {}
-        self.logger = logger
-        self.reader_options = reader_options or {}
-
     def read(self) -> Iterator[pd.DataFrame]:
-        opts = self.reader_options.copy()
-
-        sep: str = opts.pop("sep", ",")
-        encoding: str = opts.pop("encoding", "utf-8")
-        na_values = opts.pop("na_values", None)
-
-        # Del schema (no siempre vienen en options)
-        thousands: Optional[str] = self.schema.get("thousands")
-        decimal: Optional[str] = self.schema.get("decimal", ".")
-
+        opts: Dict[str, Any] = dict(self.options or {})
         self.logger.info(f"Fábrica de lectores: creando lector 'csv' para {self.path}")
 
-        df = pd.read_csv(
-            self.path,
-            sep=sep,
-            encoding=encoding,
-            na_values=na_values,
-            engine="python",       # tolerante con separadores/escape
-            thousands=thousands,
-            decimal=decimal,
-        )
+        dtype_map, parse_dates, extras = csv_read_args_from_schema(self.schema_cfg)
 
+        # Mezclamos con opciones del YAML (sep, encoding, na_values, etc.)
+        read_kwargs: Dict[str, Any] = {}
+        read_kwargs.update(opts)               # sep, encoding, na_values, etc.
+        read_kwargs.update(extras)             # thousands, decimal desde schema
+        read_kwargs["dtype"] = dtype_map or None
+        read_kwargs["parse_dates"] = parse_dates or None
+
+        # Nota: si en tu YAML pones keep_default_na=False, respétalo en opts.
+        df = pd.read_csv(self.path, **{k: v for k, v in read_kwargs.items() if v is not None})
         yield df

@@ -1,0 +1,69 @@
+execution_control:
+  logging:
+    level: INFO
+    log_file: logs/etl_clients.log
+  dead_letter_queue:
+    path: data/dlq/{filename}
+
+file_source:
+  # carpeta de entrada donde pondrás los .xlsx
+  path_pattern: "data/inbox/clients/*.xlsx"
+
+  # (opcional) si tu fábrica admite forzar el tipo:
+  format: excel                 # csv | excel | parquet
+  options:
+    sheet_name: "Clientes"         # hoja a leer (pandas.read_excel)
+    # engine: openpyxl              # si tu lector lo permite/lo necesita
+
+  schema:
+    mapping_mode: "lenient"
+    column_mapping: {}             # si no mapeas, déjalo vacío
+    thousands: ","
+    decimal: "."
+    date_format: "%Y-%m-%d"
+    columns:
+      policy_number:  { type: string, required: true, pattern: "^01\\.\\d{10}$" }
+      first_name:     { type: string, required: true }
+      last_name:      { type: string, required: true }
+      place_of_birth: { type: string }
+      phone_number:   { type: string }
+      date_of_birth:  { type: date,   format: "%Y-%m-%d" }
+      policy_amount:  { type: decimal }
+      policy_start:   { type: date,   format: "%Y-%m-%d" }
+      policy_end:     { type: date,   format: "%Y-%m-%d" }
+      md_user_load:   { type: timestamp }   # lo rellena el transform
+      md_origin:      { type: string }
+      md_hash:        { type: string }
+
+database_target:
+  destination_table: "CLIENTS"
+
+sql_path: "config/sql/merge_clients.sql"
+
+# Tracking por archivo EN CSV (no SQLite)
+state_tracking:
+  method: file
+  log_file_path: "data/state/clients_tracker.csv"
+
+transform:
+  md_user_load_from: "file_ctime"        # o "filename_date" si parseas la fecha del nombre
+  md_origin_template: "{filename}"
+  business_key: ["policy_number"]        # la BK no entra en el hash
+
+  hash:
+    enabled: true
+    # Si incluyes columnas, se usa exactamente ese orden:
+    include:
+      - first_name
+      - last_name
+      - place_of_birth
+      - phone_number
+      - date_of_birth
+      - policy_amount
+      - policy_start
+      - policy_end
+    exclude: []
+    algorithm: "sha256"
+    null_token: "<NULL>"
+    date_format: "%Y-%m-%d"
+    case: "none"
