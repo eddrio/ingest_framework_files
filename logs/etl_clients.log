@@ -1,0 +1,701 @@
+2025-08-18 22:55:01,642 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'sqlite'
+2025-08-18 22:55:01,676 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-18 22:55:01,677 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-18 22:56:46,227 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-18 22:56:46,259 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-18 22:56:46,260 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-18 22:57:11,315 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-18 22:57:11,347 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-18 22:57:11,348 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-18 22:59:11,775 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-18 22:59:11,811 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-18 22:59:11,811 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_10.xlsx
+2025-08-18 22:59:11,812 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_CLIENTS' LIKE 'CLIENTS'...
+2025-08-18 22:59:11,825 - ETL_Framework - INFO - PTT ORA$PTT_STG_CLIENTS creada para esta sesión.
+2025-08-18 22:59:11,828 - ETL_Framework - INFO - File Tracker: Registrado 'clients_10.xlsx' con estado 'FAILED'.
+2025-08-18 22:59:11,828 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_10.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 31, in factory
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Formato de archivo no permitido para este job. Extensiones permitidas: ('.csv', '.txt'). Archivo: clients_10.xlsx
+2025-08-18 22:59:11,828 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_20.xlsx
+2025-08-18 22:59:11,833 - ETL_Framework - INFO - File Tracker: Registrado 'clients_20.xlsx' con estado 'FAILED'.
+2025-08-18 22:59:11,833 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_20.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 31, in factory
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Formato de archivo no permitido para este job. Extensiones permitidas: ('.csv', '.txt'). Archivo: clients_20.xlsx
+2025-08-18 22:59:11,833 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_30.xlsx
+2025-08-18 22:59:11,836 - ETL_Framework - INFO - File Tracker: Registrado 'clients_30.xlsx' con estado 'FAILED'.
+2025-08-18 22:59:11,836 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_30.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 31, in factory
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Formato de archivo no permitido para este job. Extensiones permitidas: ('.csv', '.txt'). Archivo: clients_30.xlsx
+2025-08-18 22:59:11,837 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_40.xlsx
+2025-08-18 22:59:11,838 - ETL_Framework - INFO - File Tracker: Registrado 'clients_40.xlsx' con estado 'FAILED'.
+2025-08-18 22:59:11,838 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_40.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 31, in factory
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Formato de archivo no permitido para este job. Extensiones permitidas: ('.csv', '.txt'). Archivo: clients_40.xlsx
+2025-08-18 22:59:11,839 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-18 22:59:22,456 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-18 22:59:22,491 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-18 22:59:22,491 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_10.xlsx
+2025-08-18 22:59:22,492 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_CLIENTS' LIKE 'CLIENTS'...
+2025-08-18 22:59:22,506 - ETL_Framework - INFO - PTT ORA$PTT_STG_CLIENTS creada para esta sesión.
+2025-08-18 22:59:22,509 - ETL_Framework - INFO - File Tracker: Registrado 'clients_10.xlsx' con estado 'FAILED'.
+2025-08-18 22:59:22,509 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_10.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 31, in factory
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Formato de archivo no permitido para este job. Extensiones permitidas: ('.csv', '.txt'). Archivo: clients_10.xlsx
+2025-08-18 22:59:22,510 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_20.xlsx
+2025-08-18 22:59:22,514 - ETL_Framework - INFO - File Tracker: Registrado 'clients_20.xlsx' con estado 'FAILED'.
+2025-08-18 22:59:22,514 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_20.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 31, in factory
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Formato de archivo no permitido para este job. Extensiones permitidas: ('.csv', '.txt'). Archivo: clients_20.xlsx
+2025-08-18 22:59:22,514 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_30.xlsx
+2025-08-18 22:59:22,516 - ETL_Framework - INFO - File Tracker: Registrado 'clients_30.xlsx' con estado 'FAILED'.
+2025-08-18 22:59:22,516 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_30.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 31, in factory
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Formato de archivo no permitido para este job. Extensiones permitidas: ('.csv', '.txt'). Archivo: clients_30.xlsx
+2025-08-18 22:59:22,516 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_40.xlsx
+2025-08-18 22:59:22,518 - ETL_Framework - INFO - File Tracker: Registrado 'clients_40.xlsx' con estado 'FAILED'.
+2025-08-18 22:59:22,518 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_40.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 31, in factory
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Formato de archivo no permitido para este job. Extensiones permitidas: ('.csv', '.txt'). Archivo: clients_40.xlsx
+2025-08-18 22:59:22,519 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-18 23:02:51,865 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-18 23:02:51,899 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-18 23:02:51,899 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_10.xlsx
+2025-08-18 23:02:51,900 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_CLIENTS' LIKE 'CLIENTS'...
+2025-08-18 23:02:51,913 - ETL_Framework - INFO - PTT ORA$PTT_STG_CLIENTS creada para esta sesión.
+2025-08-18 23:02:51,914 - ETL_Framework - INFO - File Tracker: Registrado 'clients_10.xlsx' con estado 'FAILED'.
+2025-08-18 23:02:51,914 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_10.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 31, in factory
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Formato de archivo no permitido para este job. Extensiones permitidas: ('.csv', '.txt'). Archivo: clients_10.xlsx
+2025-08-18 23:02:51,915 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_20.xlsx
+2025-08-18 23:02:51,919 - ETL_Framework - INFO - File Tracker: Registrado 'clients_20.xlsx' con estado 'FAILED'.
+2025-08-18 23:02:51,919 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_20.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 31, in factory
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Formato de archivo no permitido para este job. Extensiones permitidas: ('.csv', '.txt'). Archivo: clients_20.xlsx
+2025-08-18 23:02:51,919 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_30.xlsx
+2025-08-18 23:02:51,920 - ETL_Framework - INFO - File Tracker: Registrado 'clients_30.xlsx' con estado 'FAILED'.
+2025-08-18 23:02:51,920 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_30.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 31, in factory
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Formato de archivo no permitido para este job. Extensiones permitidas: ('.csv', '.txt'). Archivo: clients_30.xlsx
+2025-08-18 23:02:51,921 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_40.xlsx
+2025-08-18 23:02:51,922 - ETL_Framework - INFO - File Tracker: Registrado 'clients_40.xlsx' con estado 'FAILED'.
+2025-08-18 23:02:51,922 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_40.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 31, in factory
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Formato de archivo no permitido para este job. Extensiones permitidas: ('.csv', '.txt'). Archivo: clients_40.xlsx
+2025-08-18 23:02:51,923 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-18 23:06:05,464 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-18 23:06:05,498 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-18 23:06:05,498 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_10.xlsx
+2025-08-18 23:06:05,499 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_CLIENTS' LIKE 'CLIENTS'...
+2025-08-18 23:06:05,513 - ETL_Framework - INFO - PTT ORA$PTT_STG_CLIENTS creada para esta sesión.
+2025-08-18 23:06:05,513 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_10.xlsx
+2025-08-18 23:06:05,514 - ETL_Framework - INFO - File Tracker: Registrado 'clients_10.xlsx' con estado 'FAILED'.
+2025-08-18 23:06:05,514 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_10.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 41, in factory
+    return ExcelReader(path, schema_cfg, logger, **options)
+TypeError: BaseReader.__init__() got an unexpected keyword argument 'sheet_name'
+2025-08-18 23:06:05,515 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_20.xlsx
+2025-08-18 23:06:05,518 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_20.xlsx
+2025-08-18 23:06:05,519 - ETL_Framework - INFO - File Tracker: Registrado 'clients_20.xlsx' con estado 'FAILED'.
+2025-08-18 23:06:05,519 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_20.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 41, in factory
+    return ExcelReader(path, schema_cfg, logger, **options)
+TypeError: BaseReader.__init__() got an unexpected keyword argument 'sheet_name'
+2025-08-18 23:06:05,519 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_30.xlsx
+2025-08-18 23:06:05,520 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_30.xlsx
+2025-08-18 23:06:05,521 - ETL_Framework - INFO - File Tracker: Registrado 'clients_30.xlsx' con estado 'FAILED'.
+2025-08-18 23:06:05,521 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_30.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 41, in factory
+    return ExcelReader(path, schema_cfg, logger, **options)
+TypeError: BaseReader.__init__() got an unexpected keyword argument 'sheet_name'
+2025-08-18 23:06:05,521 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_40.xlsx
+2025-08-18 23:06:05,522 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_40.xlsx
+2025-08-18 23:06:05,522 - ETL_Framework - INFO - File Tracker: Registrado 'clients_40.xlsx' con estado 'FAILED'.
+2025-08-18 23:06:05,523 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_40.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 41, in factory
+    return ExcelReader(path, schema_cfg, logger, **options)
+TypeError: BaseReader.__init__() got an unexpected keyword argument 'sheet_name'
+2025-08-18 23:06:05,524 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-18 23:08:08,425 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-18 23:08:08,467 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-18 23:08:08,467 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_10.xlsx
+2025-08-18 23:08:08,468 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_CLIENTS' LIKE 'CLIENTS'...
+2025-08-18 23:08:08,482 - ETL_Framework - INFO - PTT ORA$PTT_STG_CLIENTS creada para esta sesión.
+2025-08-18 23:08:08,483 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_10.xlsx
+2025-08-18 23:08:08,484 - ETL_Framework - INFO - File Tracker: Registrado 'clients_10.xlsx' con estado 'FAILED'.
+2025-08-18 23:08:08,484 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_10.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 41, in factory
+    return ExcelReader(path, schema_cfg, logger, **options)
+TypeError: BaseReader.__init__() got an unexpected keyword argument 'sheet_name'
+2025-08-18 23:08:08,485 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_20.xlsx
+2025-08-18 23:08:08,488 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_20.xlsx
+2025-08-18 23:08:08,490 - ETL_Framework - INFO - File Tracker: Registrado 'clients_20.xlsx' con estado 'FAILED'.
+2025-08-18 23:08:08,490 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_20.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 41, in factory
+    return ExcelReader(path, schema_cfg, logger, **options)
+TypeError: BaseReader.__init__() got an unexpected keyword argument 'sheet_name'
+2025-08-18 23:08:08,490 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_30.xlsx
+2025-08-18 23:08:08,492 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_30.xlsx
+2025-08-18 23:08:08,493 - ETL_Framework - INFO - File Tracker: Registrado 'clients_30.xlsx' con estado 'FAILED'.
+2025-08-18 23:08:08,493 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_30.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 41, in factory
+    return ExcelReader(path, schema_cfg, logger, **options)
+TypeError: BaseReader.__init__() got an unexpected keyword argument 'sheet_name'
+2025-08-18 23:08:08,494 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_40.xlsx
+2025-08-18 23:08:08,496 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_40.xlsx
+2025-08-18 23:08:08,497 - ETL_Framework - INFO - File Tracker: Registrado 'clients_40.xlsx' con estado 'FAILED'.
+2025-08-18 23:08:08,497 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_40.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 41, in factory
+    return ExcelReader(path, schema_cfg, logger, **options)
+TypeError: BaseReader.__init__() got an unexpected keyword argument 'sheet_name'
+2025-08-18 23:08:08,499 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-18 23:09:01,575 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-18 23:09:01,610 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-18 23:09:01,611 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_10.xlsx
+2025-08-18 23:09:01,611 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_CLIENTS' LIKE 'CLIENTS'...
+2025-08-18 23:09:01,626 - ETL_Framework - INFO - PTT ORA$PTT_STG_CLIENTS creada para esta sesión.
+2025-08-18 23:09:01,626 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_10.xlsx
+2025-08-18 23:09:01,627 - ETL_Framework - INFO - File Tracker: Registrado 'clients_10.xlsx' con estado 'FAILED'.
+2025-08-18 23:09:01,627 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_10.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 41, in factory
+    return ExcelReader(path, schema_cfg, logger, **options)
+TypeError: BaseReader.__init__() got an unexpected keyword argument 'sheet_name'
+2025-08-18 23:09:01,628 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_20.xlsx
+2025-08-18 23:09:01,632 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_20.xlsx
+2025-08-18 23:09:01,633 - ETL_Framework - INFO - File Tracker: Registrado 'clients_20.xlsx' con estado 'FAILED'.
+2025-08-18 23:09:01,633 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_20.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 41, in factory
+    return ExcelReader(path, schema_cfg, logger, **options)
+TypeError: BaseReader.__init__() got an unexpected keyword argument 'sheet_name'
+2025-08-18 23:09:01,633 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_30.xlsx
+2025-08-18 23:09:01,635 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_30.xlsx
+2025-08-18 23:09:01,635 - ETL_Framework - INFO - File Tracker: Registrado 'clients_30.xlsx' con estado 'FAILED'.
+2025-08-18 23:09:01,635 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_30.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 41, in factory
+    return ExcelReader(path, schema_cfg, logger, **options)
+TypeError: BaseReader.__init__() got an unexpected keyword argument 'sheet_name'
+2025-08-18 23:09:01,636 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_40.xlsx
+2025-08-18 23:09:01,637 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_40.xlsx
+2025-08-18 23:09:01,637 - ETL_Framework - INFO - File Tracker: Registrado 'clients_40.xlsx' con estado 'FAILED'.
+2025-08-18 23:09:01,638 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_40.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 41, in factory
+    return ExcelReader(path, schema_cfg, logger, **options)
+TypeError: BaseReader.__init__() got an unexpected keyword argument 'sheet_name'
+2025-08-18 23:09:01,639 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-18 23:13:22,756 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-18 23:13:22,790 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-18 23:13:22,791 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_10.xlsx
+2025-08-18 23:13:22,791 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_CLIENTS' LIKE 'CLIENTS'...
+2025-08-18 23:13:22,805 - ETL_Framework - INFO - PTT ORA$PTT_STG_CLIENTS creada para esta sesión.
+2025-08-18 23:13:22,805 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_10.xlsx
+2025-08-18 23:13:22,807 - ETL_Framework - INFO - File Tracker: Registrado 'clients_10.xlsx' con estado 'FAILED'.
+2025-08-18 23:13:22,807 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_10.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 41, in factory
+    return ExcelReader(path, schema_cfg, logger, **options)
+TypeError: Can't instantiate abstract class ExcelReader without an implementation for abstract method 'read'
+2025-08-18 23:13:22,809 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_20.xlsx
+2025-08-18 23:13:22,812 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_20.xlsx
+2025-08-18 23:13:22,812 - ETL_Framework - INFO - File Tracker: Registrado 'clients_20.xlsx' con estado 'FAILED'.
+2025-08-18 23:13:22,812 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_20.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 41, in factory
+    return ExcelReader(path, schema_cfg, logger, **options)
+TypeError: Can't instantiate abstract class ExcelReader without an implementation for abstract method 'read'
+2025-08-18 23:13:22,813 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_30.xlsx
+2025-08-18 23:13:22,814 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_30.xlsx
+2025-08-18 23:13:22,815 - ETL_Framework - INFO - File Tracker: Registrado 'clients_30.xlsx' con estado 'FAILED'.
+2025-08-18 23:13:22,815 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_30.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 41, in factory
+    return ExcelReader(path, schema_cfg, logger, **options)
+TypeError: Can't instantiate abstract class ExcelReader without an implementation for abstract method 'read'
+2025-08-18 23:13:22,815 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_40.xlsx
+2025-08-18 23:13:22,817 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_40.xlsx
+2025-08-18 23:13:22,817 - ETL_Framework - INFO - File Tracker: Registrado 'clients_40.xlsx' con estado 'FAILED'.
+2025-08-18 23:13:22,817 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_40.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 41, in factory
+    return ExcelReader(path, schema_cfg, logger, **options)
+TypeError: Can't instantiate abstract class ExcelReader without an implementation for abstract method 'read'
+2025-08-18 23:13:22,819 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-18 23:16:54,525 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-18 23:16:54,557 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-18 23:16:54,557 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_10.xlsx
+2025-08-18 23:16:54,558 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_CLIENTS' LIKE 'CLIENTS'...
+2025-08-18 23:16:54,571 - ETL_Framework - INFO - PTT ORA$PTT_STG_CLIENTS creada para esta sesión.
+2025-08-18 23:16:54,572 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_10.xlsx
+2025-08-18 23:16:54,572 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_10.xlsx
+2025-08-18 23:16:54,626 - ETL_Framework - INFO - Insertando en bloque 10 filas en ORA$PTT_STG_CLIENTS...
+2025-08-18 23:16:54,628 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-18 23:16:54,629 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-18 23:16:54,637 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 10 filas afectadas.
+2025-08-18 23:16:54,640 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-18 23:16:54,642 - ETL_Framework - INFO - File Tracker: Registrado 'clients_10.xlsx' con estado 'SUCCESS'.
+2025-08-18 23:16:54,642 - ETL_Framework - INFO - Archivo clients_10.xlsx procesado. OK: 10, BAD: 0
+2025-08-18 23:16:54,642 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_20.xlsx
+2025-08-18 23:16:54,645 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_20.xlsx
+2025-08-18 23:16:54,645 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_20.xlsx
+2025-08-18 23:16:54,657 - ETL_Framework - INFO - Insertando en bloque 20 filas en ORA$PTT_STG_CLIENTS...
+2025-08-18 23:16:54,658 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-18 23:16:54,659 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-18 23:16:54,660 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 20 filas afectadas.
+2025-08-18 23:16:54,662 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-18 23:16:54,663 - ETL_Framework - INFO - File Tracker: Registrado 'clients_20.xlsx' con estado 'SUCCESS'.
+2025-08-18 23:16:54,663 - ETL_Framework - INFO - Archivo clients_20.xlsx procesado. OK: 20, BAD: 0
+2025-08-18 23:16:54,663 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_30.xlsx
+2025-08-18 23:16:54,665 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_30.xlsx
+2025-08-18 23:16:54,665 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_30.xlsx
+2025-08-18 23:16:54,677 - ETL_Framework - INFO - Insertando en bloque 30 filas en ORA$PTT_STG_CLIENTS...
+2025-08-18 23:16:54,678 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-18 23:16:54,678 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-18 23:16:54,679 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 30 filas afectadas.
+2025-08-18 23:16:54,682 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-18 23:16:54,683 - ETL_Framework - INFO - File Tracker: Registrado 'clients_30.xlsx' con estado 'SUCCESS'.
+2025-08-18 23:16:54,683 - ETL_Framework - INFO - Archivo clients_30.xlsx procesado. OK: 30, BAD: 0
+2025-08-18 23:16:54,684 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_40.xlsx
+2025-08-18 23:16:54,685 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_40.xlsx
+2025-08-18 23:16:54,685 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_40.xlsx
+2025-08-18 23:16:54,698 - ETL_Framework - INFO - Insertando en bloque 40 filas en ORA$PTT_STG_CLIENTS...
+2025-08-18 23:16:54,698 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-18 23:16:54,699 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-18 23:16:54,700 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 40 filas afectadas.
+2025-08-18 23:16:54,703 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-18 23:16:54,705 - ETL_Framework - INFO - File Tracker: Registrado 'clients_40.xlsx' con estado 'SUCCESS'.
+2025-08-18 23:16:54,705 - ETL_Framework - INFO - Archivo clients_40.xlsx procesado. OK: 40, BAD: 0
+2025-08-18 23:16:54,706 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-19 10:46:12,072 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-19 10:46:12,105 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-19 10:46:12,106 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-19 10:47:36,532 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-19 10:47:36,563 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-19 10:47:36,563 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_10.xlsx
+2025-08-19 10:47:36,564 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_CLIENTS' LIKE 'CLIENTS'...
+2025-08-19 10:47:36,578 - ETL_Framework - INFO - PTT ORA$PTT_STG_CLIENTS creada para esta sesión.
+2025-08-19 10:47:36,578 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_10.xlsx
+2025-08-19 10:47:36,578 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_10.xlsx
+2025-08-19 10:47:36,628 - ETL_Framework - INFO - Insertando en bloque 10 filas en ORA$PTT_STG_CLIENTS...
+2025-08-19 10:47:36,630 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-19 10:47:36,631 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-19 10:47:36,639 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 10 filas afectadas.
+2025-08-19 10:47:36,643 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-19 10:47:36,645 - ETL_Framework - INFO - File Tracker: Registrado 'clients_10.xlsx' con estado 'SUCCESS'.
+2025-08-19 10:47:36,645 - ETL_Framework - INFO - Archivo clients_10.xlsx procesado. OK: 10, BAD: 0
+2025-08-19 10:47:36,645 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_20.xlsx
+2025-08-19 10:47:36,648 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_20.xlsx
+2025-08-19 10:47:36,648 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_20.xlsx
+2025-08-19 10:47:36,659 - ETL_Framework - INFO - Insertando en bloque 20 filas en ORA$PTT_STG_CLIENTS...
+2025-08-19 10:47:36,660 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-19 10:47:36,660 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-19 10:47:36,661 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 20 filas afectadas.
+2025-08-19 10:47:36,664 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-19 10:47:36,665 - ETL_Framework - INFO - File Tracker: Registrado 'clients_20.xlsx' con estado 'SUCCESS'.
+2025-08-19 10:47:36,665 - ETL_Framework - INFO - Archivo clients_20.xlsx procesado. OK: 20, BAD: 0
+2025-08-19 10:47:36,665 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_30.xlsx
+2025-08-19 10:47:36,666 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_30.xlsx
+2025-08-19 10:47:36,666 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_30.xlsx
+2025-08-19 10:47:36,676 - ETL_Framework - INFO - Insertando en bloque 30 filas en ORA$PTT_STG_CLIENTS...
+2025-08-19 10:47:36,677 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-19 10:47:36,677 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-19 10:47:36,678 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 30 filas afectadas.
+2025-08-19 10:47:36,682 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-19 10:47:36,683 - ETL_Framework - INFO - File Tracker: Registrado 'clients_30.xlsx' con estado 'SUCCESS'.
+2025-08-19 10:47:36,683 - ETL_Framework - INFO - Archivo clients_30.xlsx procesado. OK: 30, BAD: 0
+2025-08-19 10:47:36,683 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_40.xlsx
+2025-08-19 10:47:36,684 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_40.xlsx
+2025-08-19 10:47:36,684 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_40.xlsx
+2025-08-19 10:47:36,696 - ETL_Framework - INFO - Insertando en bloque 40 filas en ORA$PTT_STG_CLIENTS...
+2025-08-19 10:47:36,697 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-19 10:47:36,697 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-19 10:47:36,698 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 40 filas afectadas.
+2025-08-19 10:47:36,702 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-19 10:47:36,703 - ETL_Framework - INFO - File Tracker: Registrado 'clients_40.xlsx' con estado 'SUCCESS'.
+2025-08-19 10:47:36,703 - ETL_Framework - INFO - Archivo clients_40.xlsx procesado. OK: 40, BAD: 0
+2025-08-19 10:47:36,705 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-19 10:51:27,966 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-19 10:51:27,995 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-19 10:51:27,995 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_10.xlsx
+2025-08-19 10:51:27,996 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_CLIENTS' LIKE 'CLIENTS'...
+2025-08-19 10:51:28,011 - ETL_Framework - INFO - PTT ORA$PTT_STG_CLIENTS creada para esta sesión.
+2025-08-19 10:51:28,011 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_10.xlsx
+2025-08-19 10:51:28,013 - ETL_Framework - INFO - File Tracker: Registrado 'clients_10.xlsx' con estado 'FAILED'.
+2025-08-19 10:51:28,013 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_10.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 41, in factory
+    return ExcelReader(path, schema_cfg, logger, **options)
+TypeError: BaseReader.__init__() got an unexpected keyword argument 'sheet_name'
+2025-08-19 10:51:28,014 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_20.xlsx
+2025-08-19 10:51:28,017 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_20.xlsx
+2025-08-19 10:51:28,018 - ETL_Framework - INFO - File Tracker: Registrado 'clients_20.xlsx' con estado 'FAILED'.
+2025-08-19 10:51:28,018 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_20.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 41, in factory
+    return ExcelReader(path, schema_cfg, logger, **options)
+TypeError: BaseReader.__init__() got an unexpected keyword argument 'sheet_name'
+2025-08-19 10:51:28,019 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_30.xlsx
+2025-08-19 10:51:28,020 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_30.xlsx
+2025-08-19 10:51:28,021 - ETL_Framework - INFO - File Tracker: Registrado 'clients_30.xlsx' con estado 'FAILED'.
+2025-08-19 10:51:28,021 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_30.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 41, in factory
+    return ExcelReader(path, schema_cfg, logger, **options)
+TypeError: BaseReader.__init__() got an unexpected keyword argument 'sheet_name'
+2025-08-19 10:51:28,021 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_40.xlsx
+2025-08-19 10:51:28,022 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_40.xlsx
+2025-08-19 10:51:28,022 - ETL_Framework - INFO - File Tracker: Registrado 'clients_40.xlsx' con estado 'FAILED'.
+2025-08-19 10:51:28,022 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_40.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 41, in factory
+    return ExcelReader(path, schema_cfg, logger, **options)
+TypeError: BaseReader.__init__() got an unexpected keyword argument 'sheet_name'
+2025-08-19 10:51:28,024 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-19 11:01:57,663 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-19 11:07:43,344 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-19 11:07:43,376 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-19 11:07:43,377 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_10.xlsx
+2025-08-19 11:07:43,377 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_CLIENTS' LIKE 'CLIENTS'...
+2025-08-19 11:07:43,390 - ETL_Framework - INFO - PTT ORA$PTT_STG_CLIENTS creada para esta sesión.
+2025-08-19 11:07:43,393 - ETL_Framework - INFO - File Tracker: Registrado 'clients_10.xlsx' con estado 'FAILED'.
+2025-08-19 11:07:43,393 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_10.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 25, in factory
+    return ExcelReader(path, schema_cfg, logger, options=options)
+TypeError: BaseReader.__init__() got an unexpected keyword argument 'options'
+2025-08-19 11:07:43,393 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_20.xlsx
+2025-08-19 11:07:43,397 - ETL_Framework - INFO - File Tracker: Registrado 'clients_20.xlsx' con estado 'FAILED'.
+2025-08-19 11:07:43,397 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_20.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 25, in factory
+    return ExcelReader(path, schema_cfg, logger, options=options)
+TypeError: BaseReader.__init__() got an unexpected keyword argument 'options'
+2025-08-19 11:07:43,397 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_30.xlsx
+2025-08-19 11:07:43,399 - ETL_Framework - INFO - File Tracker: Registrado 'clients_30.xlsx' con estado 'FAILED'.
+2025-08-19 11:07:43,399 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_30.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 25, in factory
+    return ExcelReader(path, schema_cfg, logger, options=options)
+TypeError: BaseReader.__init__() got an unexpected keyword argument 'options'
+2025-08-19 11:07:43,399 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_40.xlsx
+2025-08-19 11:07:43,401 - ETL_Framework - INFO - File Tracker: Registrado 'clients_40.xlsx' con estado 'FAILED'.
+2025-08-19 11:07:43,401 - ETL_Framework - ERROR - Fallo procesando data/inbox/clients/clients_40.xlsx:
+Traceback (most recent call last):
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/controller.py", line 46, in run
+    for df in processor.read_batches(file_path):
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/app/file_processor.py", line 39, in read_batches
+    reader: BaseReader = self.reader_factory(file_path)
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/eddrio/CODE/etl_refactor_solid/project_refactored/src/data_loader/reader_factory.py", line 25, in factory
+    return ExcelReader(path, schema_cfg, logger, options=options)
+TypeError: BaseReader.__init__() got an unexpected keyword argument 'options'
+2025-08-19 11:07:43,402 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-19 11:10:49,744 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-19 11:10:49,781 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-19 11:10:49,782 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_10.xlsx
+2025-08-19 11:10:49,782 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_CLIENTS' LIKE 'CLIENTS'...
+2025-08-19 11:10:49,796 - ETL_Framework - INFO - PTT ORA$PTT_STG_CLIENTS creada para esta sesión.
+2025-08-19 11:10:49,797 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_10.xlsx
+2025-08-19 11:10:49,847 - ETL_Framework - INFO - Insertando en bloque 10 filas en ORA$PTT_STG_CLIENTS...
+2025-08-19 11:10:49,850 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-19 11:10:49,851 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-19 11:10:49,858 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 10 filas afectadas.
+2025-08-19 11:10:49,861 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-19 11:10:49,863 - ETL_Framework - INFO - File Tracker: Registrado 'clients_10.xlsx' con estado 'SUCCESS'.
+2025-08-19 11:10:49,863 - ETL_Framework - INFO - Archivo clients_10.xlsx procesado. OK: 10, BAD: 0
+2025-08-19 11:10:49,863 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_20.xlsx
+2025-08-19 11:10:49,866 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_20.xlsx
+2025-08-19 11:10:49,877 - ETL_Framework - INFO - Insertando en bloque 20 filas en ORA$PTT_STG_CLIENTS...
+2025-08-19 11:10:49,878 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-19 11:10:49,878 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-19 11:10:49,879 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 20 filas afectadas.
+2025-08-19 11:10:49,883 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-19 11:10:49,885 - ETL_Framework - INFO - File Tracker: Registrado 'clients_20.xlsx' con estado 'SUCCESS'.
+2025-08-19 11:10:49,885 - ETL_Framework - INFO - Archivo clients_20.xlsx procesado. OK: 20, BAD: 0
+2025-08-19 11:10:49,885 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_30.xlsx
+2025-08-19 11:10:49,887 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_30.xlsx
+2025-08-19 11:10:49,897 - ETL_Framework - INFO - Insertando en bloque 30 filas en ORA$PTT_STG_CLIENTS...
+2025-08-19 11:10:49,898 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-19 11:10:49,899 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-19 11:10:49,900 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 30 filas afectadas.
+2025-08-19 11:10:49,903 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-19 11:10:49,904 - ETL_Framework - INFO - File Tracker: Registrado 'clients_30.xlsx' con estado 'SUCCESS'.
+2025-08-19 11:10:49,904 - ETL_Framework - INFO - Archivo clients_30.xlsx procesado. OK: 30, BAD: 0
+2025-08-19 11:10:49,904 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_40.xlsx
+2025-08-19 11:10:49,906 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_40.xlsx
+2025-08-19 11:10:49,916 - ETL_Framework - INFO - Insertando en bloque 40 filas en ORA$PTT_STG_CLIENTS...
+2025-08-19 11:10:49,917 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-19 11:10:49,917 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-19 11:10:49,918 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 40 filas afectadas.
+2025-08-19 11:10:49,922 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-19 11:10:49,923 - ETL_Framework - INFO - File Tracker: Registrado 'clients_40.xlsx' con estado 'SUCCESS'.
+2025-08-19 11:10:49,924 - ETL_Framework - INFO - Archivo clients_40.xlsx procesado. OK: 40, BAD: 0
+2025-08-19 11:10:49,925 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.

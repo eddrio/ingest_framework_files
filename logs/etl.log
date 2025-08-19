@@ -1,0 +1,18 @@
+2025-08-18 22:50:46,773 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'sqlite'
+2025-08-18 22:50:46,816 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-18 22:50:46,817 - ETL_Framework - INFO - Procesando archivo: data/inbox/sales_europe_2029-11-26.csv
+2025-08-18 22:50:46,825 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_SALES' LIKE 'SALES'...
+2025-08-18 22:50:46,862 - ETL_Framework - INFO - PTT ORA$PTT_STG_SALES creada para esta sesión.
+2025-08-18 22:50:46,863 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2029-11-26.csv
+2025-08-18 22:50:46,863 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'csv' para data/inbox/sales_europe_2029-11-26.csv
+2025-08-18 22:50:46,871 - ETL_Framework - INFO - Insertando en bloque 1 filas en ORA$PTT_STG_SALES...
+2025-08-18 22:50:46,872 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_sales_data.sql
+2025-08-18 22:50:46,873 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_SALES...
+2025-08-18 22:50:46,879 - ETL_Framework - INFO - MERGE ejecutado exitosamente. 1 filas afectadas.
+2025-08-18 22:50:46,883 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-18 22:50:46,892 - ETL_Framework - INFO - SQLite Tracker: Registrado 'sales_europe_2029-11-26.csv' con estado 'SUCCESS'.
+2025-08-18 22:50:46,892 - ETL_Framework - INFO - Archivo sales_europe_2029-11-26.csv procesado. OK: 1, BAD: 0
+2025-08-18 22:50:46,895 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-18 22:51:46,102 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'sqlite'
+2025-08-18 22:51:46,134 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-18 22:51:46,135 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
