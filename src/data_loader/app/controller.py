@@ -6,6 +6,7 @@ import pandas as pd
 from src.data_loader.app.file_processor import FileProcessor
 from src.data_loader.database.oracle_ptt_repository import OraclePTTRepository
 from src.data_loader.tracker_factory import get_tracker
+from src.data_loader.app.discovery import FileDiscoverer
 
 
 class JobController:
@@ -49,25 +50,30 @@ class JobController:
             staging_ptt = repo.ensure_private_temp_table_as(staging_logical, self.dest_table)
 
             for file_path in files_to_process:
-                self.logger.info(f"Procesando archivo: {file_path}")
-                rows_ok = 0
+                self.logger.info(f"Procesando archivo: {file_path.name}")
+                total_rows_ok = 0
+                total_rows_bad = 0
                 try:
-                    for batch in processor.read_batches(file_path):
-                        good_df, _bad_df = processor.transform(batch)
-                        pd.set_option('display.max_columns', None)
-                        print(good_df)
-                        print("$$$%$% BAAAD")
-                        print(_bad_df)
-                        rows_ok += len(good_df)
-                        repo.bulk_insert_to_staging(good_df, staging_ptt)
+                    # El procesador ahora maneja el ciclo de lectura interno
+                    for good_df, bad_df in processor.process_file(file_path):
+                        total_rows_ok += len(good_df)
+                        total_rows_bad += len(bad_df)
 
-                    repo.execute_merge_from_file(self.sql_path, staging_logical)
-                    repo.commit()
+                        if not good_df.empty:
+                            repo.bulk_insert_to_staging(good_df, staging_ptt)
 
-                    self.tracker.log_file_processing(str(file_path), "SUCCESS", rows_ok, "")
-                    self.logger.info(f"Archivo {file_path.name} procesado. OK: {rows_ok}, BAD: 0")
+                    # El MERGE y COMMIT se hacen una vez por archivo procesado
+                    if total_rows_ok > 0:
+                        repo.execute_merge_from_file(self.sql_path, staging_logical)
+                        repo.commit()
+
+                    self.tracker.log_file_processing(str(file_path), "SUCCESS", total_rows_ok, "")
+                    self.logger.info(
+                        f"Archivo {file_path.name} procesado. "
+                        f"OK: {total_rows_ok}, Bad: {total_rows_bad}"
+                    )
                 except Exception as e:
-                    self.tracker.log_file_processing(str(file_path), "FAILED", rows_ok, repr(e))
-                    self.logger.error(f"Fallo procesando {file_path}: {e}")
+                    self.tracker.log_file_processing(str(file_path), "FAILED", total_rows_ok, repr(e))
+                    self.logger.error(f"Fallo crítico procesando {file_path.name}: {e}")
                     self.logger.debug(traceback.format_exc())
                     # Continúa con el siguiente archivo

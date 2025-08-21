@@ -7,6 +7,7 @@ import pandas as pd
 import numpy as np
 import hashlib
 from datetime import datetime, date
+from src.data_loader.processing.schema import coerce_df_by_schema
 
 
 def _safe_str(x) -> str:
@@ -46,25 +47,22 @@ class HashConfig:
 
 class Transformer:
     """
-    Aplica:
-      - md_user_load (file_ctime | filename_date)
-      - md_origin
-      - Conversión de fechas según schema (errors='coerce')
-      - md_hash (excluye md_* y BK por defecto)
+    Aplica transformaciones a un DataFrame que YA HA SIDO VALIDADO.
+    - Aplica mapeo de columnas.
+    - Realiza la conversión final de tipos de datos según el esquema.
+    - Enriquece con metadatos: md_user_load, md_origin, md_hash.
     """
     def __init__(self, schema_cfg: Dict[str, Any], transform_cfg: Dict[str, Any], logger: Logger):
-        # ---- schema (mapping, formatos) ----
-        self.mapping_mode: str = (schema_cfg.get("mapping_mode") or "lenient").lower()
-        self.column_mapping: Dict[str, str] = schema_cfg.get("column_mapping") or {}
-
+        # ... (El __init__ permanece casi igual, se puede quitar la coerción de fechas de aquí)
         self.schema_cfg = schema_cfg or {}
         self.transform_cfg = transform_cfg or {}
         self.logger = logger
-
+        # ... (El resto de la configuración)
+        self.mapping_mode: str = (schema_cfg.get("mapping_mode") or "lenient").lower()
+        self.column_mapping: Dict[str, str] = schema_cfg.get("column_mapping") or {}
         self.md_user_load_from: str = (self.transform_cfg.get("md_user_load_from") or "file_ctime").lower()
         self.md_origin_tmpl: str = self.transform_cfg.get("md_origin_template") or "{filename}"
         self.business_key: List[str] = self.transform_cfg.get("business_key") or []
-
         hcfg = (self.transform_cfg.get("hash") or {})
         self.hash_cfg = HashConfig(
             enabled=bool(hcfg.get("enabled", True)),
@@ -76,10 +74,6 @@ class Transformer:
             case=hcfg.get("case", "none"),
         )
 
-    # --- helpers schema ---
-    def _date_cols(self) -> List[str]:
-        cols = self.schema_cfg.get("columns", {}) or {}
-        return [c for c, meta in cols.items() if str(meta.get("type", "")).lower() in ("date", "timestamp")]
 
     # --- steps ---
     def _compute_md_user_load(self, df: pd.DataFrame, current_file: Path) -> None:
@@ -105,13 +99,6 @@ class Transformer:
         df["md_origin"] = self.md_origin_tmpl.format(filename=current_file.name, path=str(current_file))
         self.logger.debug(f"md_origin asignado con template '{self.md_origin_tmpl}'")
 
-    def _coerce_dates(self, df: pd.DataFrame) -> None:
-        date_cols = self._date_cols()
-        for c in date_cols:
-            if c in df.columns:
-                df[c] = pd.to_datetime(df[c], errors="coerce")
-        if date_cols:
-            self.logger.debug(f"Columnas de fecha convertidas (errors='coerce'): {date_cols}")
 
     def _compute_md_hash(self, df: pd.DataFrame) -> None:
         if not self.hash_cfg.enabled:
@@ -178,20 +165,32 @@ class Transformer:
         return df
 
     # --- API ---
-    def transform(self, df: pd.DataFrame, current_file: Path) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    def transform(self, df: pd.DataFrame, current_file: Path) -> pd.DataFrame:
+        """
+        Proceso principal de transformación sobre datos limpios.
+        """
         if df is None or df.empty:
-            self.logger.warning("Batch vacío recibido en Transformer.")
-            return pd.DataFrame(), pd.DataFrame()
+            self.logger.info("Transformer recibió un DataFrame vacío (ya validado).")
+            return pd.DataFrame()
 
-        # Mapping Columnas
-        df = self._apply_column_mapping(df)
-        # Fechas (seguras)
-        self._coerce_dates(df)
-        # Metadatos
-        self._compute_md_user_load(df, current_file)
-        self._compute_md_origin(df, current_file)
-        # Hash
-        self._compute_md_hash(df)
+        # 1. Aplicar mapeo de columnas
+        df_mapped = self._apply_column_mapping(df)
 
-        # Aquí podrías validar y separar good/bad. Por ahora todo good.
-        return df, pd.DataFrame()
+        # 2. Convertir tipos de datos al esquema final
+        # Usamos la utilidad que ya tenías, que es perfecta para esto.
+        df_typed = coerce_df_by_schema(
+            df_mapped,
+            self.schema_cfg,
+            thousands=self.schema_cfg.get("thousands"),
+            decimal=self.schema_cfg.get("decimal"),
+        )
+        self.logger.debug("Tipos de datos convertidos según el esquema.")
+
+        # 3. Añadir metadatos
+        self._compute_md_user_load(df_typed, current_file)
+        self._compute_md_origin(df_typed, current_file)
+
+        # 4. Calcular Hash
+        self._compute_md_hash(df_typed)
+
+        return df_typed

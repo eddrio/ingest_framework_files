@@ -1,65 +1,40 @@
+# src/data_loader/readers/excel_reader.py
 from __future__ import annotations
-from typing import Iterator, Dict, Any, List, Callable
+from typing import Iterator, Dict, Any
 from pathlib import Path
 import pandas as pd
 from logging import Logger
 from src.data_loader.ports.readers import BaseReader
 
 
-def _schema_string_cols(schema_cfg: Dict[str, Any]) -> List[str]:
-    cols = (schema_cfg or {}).get("columns", {})
-    return [c for c, meta in cols.items() if str(meta.get("type", "")).lower() == "string"]
-
-
-def _make_string_converters(columns: List[str]) -> Dict[str, Callable]:
-    """Fuerza string para conservar ceros a la izquierda."""
-    def to_str(x):
-        if pd.isna(x):
-            return None
-        return str(x)
-    return {c: to_str for c in columns}
-
-
 class ExcelReader(BaseReader):
     """
-    Lector Excel (.xlsx/.xls). Lee solo la hoja indicada o, si no se indica, la primera hoja.
-    Usa converters para columnas string (derivadas del schema).
+    Lector Excel (.xlsx/.xls). Lee todas las columnas como texto (str)
+    para preservar datos originales (ej. ceros a la izquierda) y evitar
+    la inferencia de tipos del motor de lectura.
     """
+
     def __init__(self, path: Path, schema_cfg: Dict[str, Any], logger: Logger, **options):
         super().__init__(path, schema_cfg, logger, **options)
 
-        # Extrae opciones reservadas y deja el resto para pasarlas a read_excel
-        fs_opts = dict(self.options)
-        self.sheet_name = fs_opts.pop("sheet_name", None)          # str | int | None
-        self.engine = fs_opts.pop("engine", "openpyxl")            # openpyxl por defecto
-        self.read_kwargs = fs_opts                                  # p.ej. header, skiprows, usecols, nrows,...
-
-        # Converters basados en schema
-        string_cols = _schema_string_cols(schema_cfg)
-        self.converters = _make_string_converters(string_cols)
-
-    def _first_sheet_name(self) -> str:
-        xls = pd.ExcelFile(self.path, engine=self.engine)
-        if not xls.sheet_names:
-            raise ValueError(f"{self.path.name}: el archivo no contiene hojas")
-        return xls.sheet_names[0]
+        fs_opts = self.options.copy()
+        self.sheet_name = fs_opts.pop("sheet_name", 0)  # Leer primera hoja por defecto
+        self.engine = fs_opts.pop("engine", "openpyxl")
+        self.read_kwargs = fs_opts
 
     def read(self) -> Iterator[pd.DataFrame]:
-        try:
-            sheet = self.sheet_name if self.sheet_name is not None else self._first_sheet_name()
-            if self.sheet_name is None:
-                self.logger.info(f"Lector 'excel': usando primera hoja '{sheet}' de {self.path.name}")
-            else:
-                self.logger.info(f"Lector 'excel': usando hoja '{sheet}' de {self.path.name}")
+        self.logger.info(f"Creando lector 'excel' para {self.path}. Todas las columnas se leerán como texto.")
 
-            df = pd.read_excel(
-                self.path,
-                sheet_name=sheet,
-                engine=self.engine,
-                converters=self.converters,
-                **self.read_kwargs,
-            )
+        read_args = self.read_kwargs.copy()
+        read_args["sheet_name"] = self.sheet_name
+        read_args["engine"] = self.engine
+        # Forzar todas las columnas a string para una validación segura
+        read_args["dtype"] = str
+        # Los converters ya no son necesarios si usamos dtype=str
+
+        try:
+            df = pd.read_excel(self.path, **read_args)
             yield df
         except Exception:
-            self.logger.exception(f"Error leyendo Excel {self.path.name}")
+            self.logger.exception(f"Error leyendo el Excel {self.path.name}")
             raise

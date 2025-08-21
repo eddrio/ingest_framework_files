@@ -3,9 +3,9 @@ execution_control:
     level: INFO
     log_file: logs/etl_sales.log
     # propagate: false              # ← si no quieres que suba a root logger
-  dead_letter_queue:
-    path: data/dlq/{filename}       # {filename} o {basename}; útil para auditar filas malas
-    # enabled: true                 # ← si tu controlador admite ON/OFF explícito
+  dead_letter:
+     # Usamos un nombre fijo o uno con timestamp para el archivo consolidado
+    path: "data/dead_letter/sales_job_errors_{timestamp}.jsonl"
 
 file_source:
   # Qué archivos leer
@@ -48,7 +48,7 @@ file_source:
       sale_id:      { type: string, required: true }
       product_name: { type: string, required: true }
       quantity:     { type: int }                 # se proyecta a Int64 para aceptar nulos
-      sale_amount:  { type: decimal }             # se proyecta a float/Decimal según tu implementación
+      sale_amount:  { type: decimal, on_type_error: reject }             # se proyecta a float/Decimal según tu implementación
       sale_date:    { type: date, format: "%Y-%m-%d" }
       md_user_load: { type: timestamp }           # la rellena el transform
       md_origin:    { type: string }
