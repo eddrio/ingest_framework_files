@@ -2,57 +2,80 @@ execution_control:
   logging:
     level: INFO
     log_file: logs/etl_clients.log
+    # console: true                          # (opcional) log también a consola
+    # rotation:
+    #   max_bytes: 10485760                  # 10 MB
+    #   backup_count: 5
+
   dead_letter_queue:
-    path: data/dlq/{filename}
+    path: data/dlq/{filename}                # (informativo) aún no lo consume el código
 
 file_source:
-  # carpeta de entrada donde pondrás los .xlsx
+  # Patrón de archivos a procesar
   path_pattern: "data/inbox/clients/*.xlsx"
+  # path_pattern: "data/inbox/clients/*.csv" # <- usa este si trabajas con CSV
 
-  # (opcional) si tu fábrica admite forzar el tipo:
-  format: excel                 # csv | excel | parquet
+  # Tipo de archivo esperado por el job (la fábrica usa 'type')
+  type: excel                                # excel | csv | parquet
+
   options:
-    sheet_name: "Clientes"         # hoja a leer (pandas.read_excel)
-    # engine: openpyxl              # si tu lector lo permite/lo necesita
+    # ===== Opciones EXCEL =====
+    sheet_name: "Clientes"                   # hoja a leer (str|int|list); si no la pones, lee todas
+    engine: "openpyxl"                       # motor para Excel
+
+    # ===== Opciones CSV (comenta/activa si usas CSV) =====
+    # sep: ","                               # separador CSV
+    # encoding: "utf-8"                      # codificación
+    # na_values: ["", "NULL", "Null", "NaN", "N/A", "None", "-"]
+    # decimal: "."                           # separador decimal (p.ej. "." o ",")
+    # thousands: ","                         # separador de miles si aplica
+    # chunk_size: 5000                       # lectura en batches (sólo CSV)
+
+    # ===== Opciones Parquet (no implementado en este refactor) =====
+    # engine: "pyarrow"
 
   schema:
-    mapping_mode: "lenient"
-    column_mapping: {}             # si no mapeas, déjalo vacío
-    thousands: ","
-    decimal: "."
-    date_format: "%Y-%m-%d"
+    # mapping_mode: "lenient"                # (no utilizado por el código actual)
+    # column_mapping: {}                     # (no utilizado por el código actual)
+
     columns:
-      policy_number:  { type: string, required: true, pattern: "^01\\.\\d{10}$" }
-      first_name:     { type: string, required: true }
-      last_name:      { type: string, required: true }
-      place_of_birth: { type: string }
-      phone_number:   { type: string }
-      date_of_birth:  { type: date,   format: "%Y-%m-%d" }
-      policy_amount:  { type: decimal }
-      policy_start:   { type: date,   format: "%Y-%m-%d" }
-      policy_end:     { type: date,   format: "%Y-%m-%d" }
-      md_user_load:   { type: timestamp }   # lo rellena el transform
-      md_origin:      { type: string }
-      md_hash:        { type: string }
+      policy_number:   { type: string,   required: true, pattern: "^01\\.\\d{10}$" }
+      first_name:      { type: string,   required: true }
+      last_name:       { type: string,   required: true }
+      place_of_birth:  { type: string }
+      phone_number:    { type: string }
+      date_of_birth:   { type: date,     format: "%Y-%m-%d" }  # 'format' es informativo hoy
+      policy_amount:   { type: decimal }
+      policy_start:    { type: date,     format: "%Y-%m-%d" }
+      policy_end:      { type: date,     format: "%Y-%m-%d" }
+      md_user_load:    { type: timestamp }  # lo rellena el transform
+      md_origin:       { type: string }
+      md_hash:         { type: string }
 
 database_target:
   destination_table: "CLIENTS"
 
+# Script MERGE (usa {staging_table} internamente en runtime)
 sql_path: "config/sql/merge_clients.sql"
 
-# Tracking por archivo EN CSV (no SQLite)
+# ===== Tracking de estado =====
 state_tracking:
   method: file
-  log_file_path: "data/state/clients_tracker.csv"
+  log_file_path: "data/state/clients_tracker.csv"  # CSV por archivo
+
+  # --- Alternativa SQLite (comenta arriba y descomenta abajo para usar SQLite) ---
+  # method: sqlite
+  # db_path: "data/state/state.db"
+  # sqlite_table: "CLIENTS_FILE_TRACKER"           # tabla por job para evitar tabla única
 
 transform:
-  md_user_load_from: "file_ctime"        # o "filename_date" si parseas la fecha del nombre
-  md_origin_template: "{filename}"
-  business_key: ["policy_number"]        # la BK no entra en el hash
+  md_user_load_from: "file_ctime"                  # "file_ctime" | "filename_date"
+  md_origin_template: "{filename}"                 # se guarda el nombre del archivo como origen
+  business_key: ["policy_number"]                  # la BK queda excluida del hash por defecto
 
   hash:
     enabled: true
-    # Si incluyes columnas, se usa exactamente ese orden:
+    # Si 'include' no se define, se usa (todas las columnas del schema) - (md_*) - (BK)
     include:
       - first_name
       - last_name
@@ -62,8 +85,9 @@ transform:
       - policy_amount
       - policy_start
       - policy_end
+      # - policy_number                      # normalmente NO incluir BK
     exclude: []
     algorithm: "sha256"
     null_token: "<NULL>"
-    date_format: "%Y-%m-%d"
-    case: "none"
+    date_format: "%Y-%m-%d"                      # cómo se formatean fechas en el hash
+    case: "none"                                 # none | lower | upper

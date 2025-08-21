@@ -1,23 +1,24 @@
-
 from __future__ import annotations
 from pathlib import Path
-from typing import Iterable, Iterator, Set
+from typing import Iterator, Dict, Any
+from logging import Logger
 import glob
 
+
 class FileDiscoverer:
-    """Descubre archivos a procesar respetando un patrón y evitando repetidos."""
-    def __init__(self, path_pattern: str | list[str]):
-        self.path_pattern = path_pattern
+    def __init__(self, job_cfg: Dict[str, Any], logger: Logger):
+        self.cfg = job_cfg or {}
+        self.logger = logger
 
-    def discover(self, already_processed: Iterable[str] | None = None) -> Iterator[Path]:
-        processed: Set[str] = set(already_processed or [])
-        for pattern in self._patterns():
-            for p in sorted(glob.glob(pattern)):
-                print("Archivo: ", p)
-                if p not in processed:
-                    yield Path(p)
+        src = self.cfg.get("file_source", {}) or {}
+        self.path_pattern = src.get("path_pattern")
+        if not self.path_pattern:
+            raise ValueError("file_source.path_pattern es obligatorio.")
 
-    def _patterns(self) -> list[str]:
-        if isinstance(self.path_pattern, str):
-            return [self.path_pattern]
-        return list(self.path_pattern or [])
+    def iter_files(self) -> Iterator[Path]:
+        matches = glob.glob(self.path_pattern)
+        matches.sort()
+        for m in matches:
+            p = Path(m)
+            if p.is_file():
+                yield p

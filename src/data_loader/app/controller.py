@@ -1,78 +1,73 @@
-
 from __future__ import annotations
-from pathlib import Path
-import os
-import pandas as pd
+from typing import Dict, Any, Callable
 from logging import Logger
-from .discovery import FileDiscoverer
-from .file_processor import FileProcessor
-from ..database.oracle_ptt_repository import OraclePTTRepository
-from ..ports.tracking import StateTracker
+import traceback
+import pandas as pd
+from src.data_loader.app.file_processor import FileProcessor
+from src.data_loader.database.oracle_ptt_repository import OraclePTTRepository
+from src.data_loader.tracker_factory import get_tracker
+
 
 class JobController:
-    """Orquestación principal del job ETL."""
-    def __init__(self, job_cfg: dict, tracker: StateTracker, logger: Logger, reader_factory):
-        self.job_cfg = job_cfg
-        self.tracker = tracker
+    def __init__(self, job_cfg: Dict[str, Any], logger: Logger, reader_factory: Callable):
+        self.job_cfg = job_cfg or {}
         self.logger = logger
         self.reader_factory = reader_factory
+        self.tracker = get_tracker(self.job_cfg, logger)
+
+        db_tgt = self.job_cfg.get("database_target", {}) or {}
+        self.dest_table = db_tgt.get("destination_table")
+        if not self.dest_table:
+            raise ValueError("database_target.destination_table es obligatorio.")
+
+        self.sql_path = self.job_cfg.get("sql_path")
+        if not self.sql_path:
+            raise ValueError("sql_path es obligatorio y debe apuntar al MERGE SQL.")
 
     def run(self) -> None:
-        fs_cfg = self.job_cfg.get("file_source", {})
-        dlq_cfg = self.job_cfg.get("execution_control", {}).get("dead_letter_queue", {})
-        dlq_path_tpl = dlq_cfg.get("path")
+        from src.data_loader.app.discovery import FileDiscoverer
 
-        discoverer = FileDiscoverer(fs_cfg.get("path_pattern"))
-        processed = self.tracker.get_successfully_processed_files()
+        # Descubrir archivos
+        discoverer = FileDiscoverer(self.job_cfg, self.logger)
+        files = list(discoverer.iter_files())
+        if not files:
+            self.logger.info("No se encontraron archivos para procesar (discovery vacío).")
+            return
+
+        # Filtrar ya procesados (si el tracker almacena ruta completa, úsala)
+        done = self.tracker.get_successfully_processed_files()
+        files_to_process = [f for f in files if str(f) not in done and f.name not in done]
+        if not files_to_process:
+            self.logger.info("Todos los archivos ya fueron procesados previamente.")
+            return
+
+        # Procesador
         processor = FileProcessor(self.job_cfg, self.logger, reader_factory=self.reader_factory)
-        print("HARNES YOUR HOPES IN JUST ONE PERSON",discoverer)
-        target_table = self.job_cfg.get("database_target", {}).get("destination_table", "SALES")
 
         with OraclePTTRepository(self.logger) as repo:
-            print("Entro al ORACLEPPT ERPOSITORY")
-            for file_path in discoverer.discover(processed):
+            staging_logical = f"STG_{self.dest_table}"
+            staging_ptt = repo.ensure_private_temp_table_as(staging_logical, self.dest_table)
+
+            for file_path in files_to_process:
                 self.logger.info(f"Procesando archivo: {file_path}")
-                total_good = 0
-                total_bad = 0
+                rows_ok = 0
                 try:
-                    staging_table = self._build_staging_table_name(file_path)
+                    for batch in processor.read_batches(file_path):
+                        good_df, _bad_df = processor.transform(batch)
+                        pd.set_option('display.max_columns', None)
+                        print(good_df)
+                        print("$$$%$% BAAAD")
+                        print(_bad_df)
+                        rows_ok += len(good_df)
+                        repo.bulk_insert_to_staging(good_df, staging_ptt)
 
-                    repo.ensure_private_temp_table_as(
-                        logical_staging=staging_table,
-                        like_table=target_table,
-                        on_commit="PRESERVE DEFINITION",
-                    )
-
-                    for df in processor.read_batches(file_path):
-                        good_df, bad_df = processor.transform(df)
-                        if not bad_df.empty:
-                            total_bad += len(bad_df)
-                            self._write_dlq(bad_df, file_path, dlq_path_tpl)
-                        if not good_df.empty:
-                            total_good += len(good_df)
-                            repo.bulk_insert_to_staging(good_df, staging_table)
-
-                    sql_path = self.job_cfg.get("sql_path")
-                    if sql_path:
-                        repo.execute_merge_from_file(sql_path, staging_table)
-
+                    repo.execute_merge_from_file(self.sql_path, staging_logical)
                     repo.commit()
-                    self.tracker.log_file_processing(str(file_path), "SUCCESS", total_good, "")
-                    self.logger.info(
-                        f"Archivo {os.path.basename(file_path)} procesado. OK: {total_good}, BAD: {total_bad}"
-                    )
-                except Exception as exc:
-                    self.tracker.log_file_processing(str(file_path), "FAILED", total_good, str(exc))
-                    self.logger.exception(f"Fallo procesando {file_path}:")
 
-    def _build_staging_table_name(self, file_path: Path) -> str:
-        dest = self.job_cfg.get("database_target", {}).get("destination_table", "TMP")
-        return f"STG_{dest}"
-
-    def _write_dlq(self, bad_df: pd.DataFrame, file_path: Path, template: str | None) -> None:
-        if not template or bad_df.empty:
-            return
-        out = template.replace("{filename}", file_path.name)
-        out_path = Path(out)
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        bad_df.to_csv(out_path, index=False)
+                    self.tracker.log_file_processing(str(file_path), "SUCCESS", rows_ok, "")
+                    self.logger.info(f"Archivo {file_path.name} procesado. OK: {rows_ok}, BAD: 0")
+                except Exception as e:
+                    self.tracker.log_file_processing(str(file_path), "FAILED", rows_ok, repr(e))
+                    self.logger.error(f"Fallo procesando {file_path}: {e}")
+                    self.logger.debug(traceback.format_exc())
+                    # Continúa con el siguiente archivo

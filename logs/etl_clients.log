@@ -699,3 +699,138 @@ TypeError: BaseReader.__init__() got an unexpected keyword argument 'options'
 2025-08-19 11:10:49,923 - ETL_Framework - INFO - File Tracker: Registrado 'clients_40.xlsx' con estado 'SUCCESS'.
 2025-08-19 11:10:49,924 - ETL_Framework - INFO - Archivo clients_40.xlsx procesado. OK: 40, BAD: 0
 2025-08-19 11:10:49,925 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-19 12:05:31,656 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-19 12:06:48,794 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-19 12:08:59,174 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-19 12:08:59,174 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-19 12:08:59,210 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-19 12:08:59,211 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_CLIENTS' LIKE 'CLIENTS'...
+2025-08-19 12:08:59,224 - ETL_Framework - INFO - PTT ORA$PTT_STG_CLIENTS creada para esta sesión.
+2025-08-19 12:08:59,224 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_10.xlsx
+2025-08-19 12:08:59,224 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_10.xlsx
+2025-08-19 12:08:59,269 - ETL_Framework - INFO - Insertando en bloque 10 filas en ORA$PTT_STG_CLIENTS...
+2025-08-19 12:08:59,273 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-19 12:08:59,274 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-19 12:08:59,281 - ETL_Framework - INFO - MERGE ejecutado. Filas afectadas: 10
+2025-08-19 12:08:59,285 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-19 12:08:59,287 - ETL_Framework - INFO - File Tracker: Registrado 'clients_10.xlsx' con estado 'SUCCESS'.
+2025-08-19 12:08:59,287 - ETL_Framework - INFO - Archivo clients_10.xlsx procesado. OK: 10, BAD: 0
+2025-08-19 12:08:59,287 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_20.xlsx
+2025-08-19 12:08:59,287 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_20.xlsx
+2025-08-19 12:08:59,295 - ETL_Framework - INFO - Insertando en bloque 20 filas en ORA$PTT_STG_CLIENTS...
+2025-08-19 12:08:59,295 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-19 12:08:59,296 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-19 12:08:59,297 - ETL_Framework - INFO - MERGE ejecutado. Filas afectadas: 20
+2025-08-19 12:08:59,301 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-19 12:08:59,303 - ETL_Framework - INFO - File Tracker: Registrado 'clients_20.xlsx' con estado 'SUCCESS'.
+2025-08-19 12:08:59,303 - ETL_Framework - INFO - Archivo clients_20.xlsx procesado. OK: 20, BAD: 0
+2025-08-19 12:08:59,303 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_30.xlsx
+2025-08-19 12:08:59,303 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_30.xlsx
+2025-08-19 12:08:59,311 - ETL_Framework - INFO - Insertando en bloque 30 filas en ORA$PTT_STG_CLIENTS...
+2025-08-19 12:08:59,312 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-19 12:08:59,312 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-19 12:08:59,314 - ETL_Framework - INFO - MERGE ejecutado. Filas afectadas: 30
+2025-08-19 12:08:59,318 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-19 12:08:59,318 - ETL_Framework - INFO - File Tracker: Registrado 'clients_30.xlsx' con estado 'SUCCESS'.
+2025-08-19 12:08:59,318 - ETL_Framework - INFO - Archivo clients_30.xlsx procesado. OK: 30, BAD: 0
+2025-08-19 12:08:59,318 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_40.xlsx
+2025-08-19 12:08:59,318 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_40.xlsx
+2025-08-19 12:08:59,328 - ETL_Framework - INFO - Insertando en bloque 40 filas en ORA$PTT_STG_CLIENTS...
+2025-08-19 12:08:59,328 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-19 12:08:59,329 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-19 12:08:59,331 - ETL_Framework - INFO - MERGE ejecutado. Filas afectadas: 40
+2025-08-19 12:08:59,336 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-19 12:08:59,337 - ETL_Framework - INFO - File Tracker: Registrado 'clients_40.xlsx' con estado 'SUCCESS'.
+2025-08-19 12:08:59,337 - ETL_Framework - INFO - Archivo clients_40.xlsx procesado. OK: 40, BAD: 0
+2025-08-19 12:08:59,339 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-19 15:38:07,047 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-19 15:38:07,047 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-19 15:38:07,050 - ETL_Framework - INFO - Todos los archivos ya fueron procesados previamente.
+2025-08-19 16:27:15,267 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-19 16:27:15,268 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-19 16:27:15,269 - ETL_Framework - INFO - Todos los archivos ya fueron procesados previamente.
+2025-08-19 16:28:20,879 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-19 16:28:20,880 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-19 16:28:20,916 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-19 16:28:20,917 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_CLIENTS' LIKE 'CLIENTS'...
+2025-08-19 16:28:20,934 - ETL_Framework - INFO - PTT ORA$PTT_STG_CLIENTS creada para esta sesión.
+2025-08-19 16:28:20,934 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_10.xlsx
+2025-08-19 16:28:20,934 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_10.xlsx
+2025-08-19 16:28:20,986 - ETL_Framework - INFO - Insertando en bloque 10 filas en ORA$PTT_STG_CLIENTS...
+2025-08-19 16:28:20,988 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-19 16:28:20,989 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-19 16:28:20,996 - ETL_Framework - INFO - MERGE ejecutado. Filas afectadas: 0
+2025-08-19 16:28:20,999 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-19 16:28:21,001 - ETL_Framework - INFO - File Tracker: Registrado 'clients_10.xlsx' con estado 'SUCCESS'.
+2025-08-19 16:28:21,001 - ETL_Framework - INFO - Archivo clients_10.xlsx procesado. OK: 10, BAD: 0
+2025-08-19 16:28:21,001 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_20.xlsx
+2025-08-19 16:28:21,001 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_20.xlsx
+2025-08-19 16:28:21,010 - ETL_Framework - INFO - Insertando en bloque 20 filas en ORA$PTT_STG_CLIENTS...
+2025-08-19 16:28:21,011 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-19 16:28:21,011 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-19 16:28:21,012 - ETL_Framework - INFO - MERGE ejecutado. Filas afectadas: 0
+2025-08-19 16:28:21,015 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-19 16:28:21,017 - ETL_Framework - INFO - File Tracker: Registrado 'clients_20.xlsx' con estado 'SUCCESS'.
+2025-08-19 16:28:21,017 - ETL_Framework - INFO - Archivo clients_20.xlsx procesado. OK: 20, BAD: 0
+2025-08-19 16:28:21,017 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_30.xlsx
+2025-08-19 16:28:21,017 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_30.xlsx
+2025-08-19 16:28:21,026 - ETL_Framework - INFO - Insertando en bloque 30 filas en ORA$PTT_STG_CLIENTS...
+2025-08-19 16:28:21,027 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-19 16:28:21,027 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-19 16:28:21,029 - ETL_Framework - INFO - MERGE ejecutado. Filas afectadas: 0
+2025-08-19 16:28:21,033 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-19 16:28:21,034 - ETL_Framework - INFO - File Tracker: Registrado 'clients_30.xlsx' con estado 'SUCCESS'.
+2025-08-19 16:28:21,034 - ETL_Framework - INFO - Archivo clients_30.xlsx procesado. OK: 30, BAD: 0
+2025-08-19 16:28:21,034 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_40.xlsx
+2025-08-19 16:28:21,035 - ETL_Framework - INFO - Fábrica de lectores: creando lector 'excel' para data/inbox/clients/clients_40.xlsx
+2025-08-19 16:28:21,045 - ETL_Framework - INFO - Insertando en bloque 40 filas en ORA$PTT_STG_CLIENTS...
+2025-08-19 16:28:21,046 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-19 16:28:21,046 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-19 16:28:21,049 - ETL_Framework - INFO - MERGE ejecutado. Filas afectadas: 0
+2025-08-19 16:28:21,052 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-19 16:28:21,053 - ETL_Framework - INFO - File Tracker: Registrado 'clients_40.xlsx' con estado 'SUCCESS'.
+2025-08-19 16:28:21,053 - ETL_Framework - INFO - Archivo clients_40.xlsx procesado. OK: 40, BAD: 0
+2025-08-19 16:28:21,055 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-20 14:52:04,339 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-20 14:52:04,369 - ETL_Framework - INFO - ✅ Conexión a la base de datos establecida.
+2025-08-20 14:52:04,370 - ETL_Framework - INFO - Creando Private Temporary Table 'ORA$PTT_STG_CLIENTS' LIKE 'CLIENTS'...
+2025-08-20 14:52:04,387 - ETL_Framework - INFO - PTT ORA$PTT_STG_CLIENTS creada para esta sesión.
+2025-08-20 14:52:04,388 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_10.xlsx
+2025-08-20 14:52:04,388 - ETL_Framework - INFO - Lector 'excel': usando hoja 'Clientes' de clients_10.xlsx
+2025-08-20 14:52:04,444 - ETL_Framework - INFO - Insertando en bloque 10 filas en ORA$PTT_STG_CLIENTS...
+2025-08-20 14:52:04,447 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-20 14:52:04,447 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-20 14:52:04,452 - ETL_Framework - INFO - MERGE ejecutado. Filas afectadas: 0
+2025-08-20 14:52:04,455 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-20 14:52:04,457 - ETL_Framework - INFO - File Tracker: Registrado 'clients_10.xlsx' con estado 'SUCCESS'.
+2025-08-20 14:52:04,457 - ETL_Framework - INFO - Archivo clients_10.xlsx procesado. OK: 10, BAD: 0
+2025-08-20 14:52:04,457 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_20.xlsx
+2025-08-20 14:52:04,457 - ETL_Framework - INFO - Lector 'excel': usando hoja 'Clientes' de clients_20.xlsx
+2025-08-20 14:52:04,470 - ETL_Framework - INFO - Insertando en bloque 20 filas en ORA$PTT_STG_CLIENTS...
+2025-08-20 14:52:04,471 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-20 14:52:04,471 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-20 14:52:04,472 - ETL_Framework - INFO - MERGE ejecutado. Filas afectadas: 0
+2025-08-20 14:52:04,475 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-20 14:52:04,476 - ETL_Framework - INFO - File Tracker: Registrado 'clients_20.xlsx' con estado 'SUCCESS'.
+2025-08-20 14:52:04,476 - ETL_Framework - INFO - Archivo clients_20.xlsx procesado. OK: 20, BAD: 0
+2025-08-20 14:52:04,476 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_30.xlsx
+2025-08-20 14:52:04,476 - ETL_Framework - INFO - Lector 'excel': usando hoja 'Clientes' de clients_30.xlsx
+2025-08-20 14:52:04,490 - ETL_Framework - INFO - Insertando en bloque 30 filas en ORA$PTT_STG_CLIENTS...
+2025-08-20 14:52:04,491 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-20 14:52:04,491 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-20 14:52:04,493 - ETL_Framework - INFO - MERGE ejecutado. Filas afectadas: 0
+2025-08-20 14:52:04,496 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-20 14:52:04,497 - ETL_Framework - INFO - File Tracker: Registrado 'clients_30.xlsx' con estado 'SUCCESS'.
+2025-08-20 14:52:04,497 - ETL_Framework - INFO - Archivo clients_30.xlsx procesado. OK: 30, BAD: 0
+2025-08-20 14:52:04,497 - ETL_Framework - INFO - Procesando archivo: data/inbox/clients/clients_40.xlsx
+2025-08-20 14:52:04,498 - ETL_Framework - INFO - Lector 'excel': usando hoja 'Clientes' de clients_40.xlsx
+2025-08-20 14:52:04,514 - ETL_Framework - INFO - Insertando en bloque 40 filas en ORA$PTT_STG_CLIENTS...
+2025-08-20 14:52:04,514 - ETL_Framework - INFO - Leyendo script SQL desde: config/sql/merge_clients.sql
+2025-08-20 14:52:04,514 - ETL_Framework - INFO - Ejecutando MERGE usando staging ORA$PTT_STG_CLIENTS...
+2025-08-20 14:52:04,517 - ETL_Framework - INFO - MERGE ejecutado. Filas afectadas: 0
+2025-08-20 14:52:04,521 - ETL_Framework - INFO - Transacción confirmada.
+2025-08-20 14:52:04,523 - ETL_Framework - INFO - File Tracker: Registrado 'clients_40.xlsx' con estado 'SUCCESS'.
+2025-08-20 14:52:04,523 - ETL_Framework - INFO - Archivo clients_40.xlsx procesado. OK: 40, BAD: 0
+2025-08-20 14:52:04,525 - ETL_Framework - INFO - ✅ Conexión a la base de datos cerrada.
+2025-08-20 14:55:35,364 - ETL_Framework - INFO - Fábrica: Creando tracker de estado de tipo 'file'
+2025-08-20 14:55:35,366 - ETL_Framework - INFO - Todos los archivos ya fueron procesados previamente.

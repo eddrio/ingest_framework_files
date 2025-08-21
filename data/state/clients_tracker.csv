@@ -1,9 +1,0 @@
-filekey,status,processed_at,row_count,message
-data/inbox/clients/clients_10.xlsx,FAILED,2025-08-19T11:07:43,0,BaseReader.__init__() got an unexpected keyword argument 'options'
-data/inbox/clients/clients_20.xlsx,FAILED,2025-08-19T11:07:43,0,BaseReader.__init__() got an unexpected keyword argument 'options'
-data/inbox/clients/clients_30.xlsx,FAILED,2025-08-19T11:07:43,0,BaseReader.__init__() got an unexpected keyword argument 'options'
-data/inbox/clients/clients_40.xlsx,FAILED,2025-08-19T11:07:43,0,BaseReader.__init__() got an unexpected keyword argument 'options'
-data/inbox/clients/clients_10.xlsx,SUCCESS,2025-08-19T11:10:49,10,
-data/inbox/clients/clients_20.xlsx,SUCCESS,2025-08-19T11:10:49,20,
-data/inbox/clients/clients_30.xlsx,SUCCESS,2025-08-19T11:10:49,30,
-data/inbox/clients/clients_40.xlsx,SUCCESS,2025-08-19T11:10:49,40,

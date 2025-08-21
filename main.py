@@ -30,16 +30,10 @@ def main() -> int:
         level=log_cfg.get("level", "INFO"),
     )
 
-    tracker = get_tracker(job_cfg, logger)
+    file_opts = (job_cfg.get("file_source", {}) or {}).get("options", {}) or {}
+    reader_factory = build_reader_factory(job_cfg, logger, file_opts)
 
-    fs_cfg = job_cfg.get("file_source", {})
-    schema_cfg = fs_cfg.get("schema", {}) or {}
-    options = fs_cfg.get("options", {}) or {}
-    file_type = fs_cfg.get("file_type")
-
-    reader_factory = build_reader_factory(schema_cfg, logger, options, file_type)
-
-    controller = JobController(job_cfg, tracker, logger, reader_factory=reader_factory)
+    controller = JobController(job_cfg, logger, reader_factory)
     controller.run()
     return 0
 

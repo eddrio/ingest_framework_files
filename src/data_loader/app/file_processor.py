@@ -1,47 +1,29 @@
 from __future__ import annotations
-
-from typing import Callable, Iterator
-from logging import Logger
+from typing import Iterator, Tuple, Callable
+from pathlib import Path
 import pandas as pd
-
+from logging import Logger
+from src.data_loader.ports.readers import BaseReader
 from src.data_loader.processing.transformer import Transformer
-from src.data_loader.readers.base import BaseReader
 
 
 class FileProcessor:
-    """
-    Orquesta la lectura por lotes y la transformación de DataFrames
-    usando el Transformer. Se apoya en una fábrica de lectores.
-    """
-
-    def __init__(self, job_cfg: dict, logger: Logger, reader_factory: Callable):
-        self.job_cfg = job_cfg
+    def __init__(self, job_cfg: dict, logger: Logger, reader_factory: Callable[[Path], BaseReader]):
+        self.job_cfg = job_cfg or {}
         self.logger = logger
         self.reader_factory = reader_factory
 
-        fs_cfg = job_cfg.get("file_source", {}) or {}
-        self.schema_cfg = fs_cfg.get("schema") or {}
-        self.reader_options = fs_cfg.get("options") or {}
+        self.schema_cfg = (self.job_cfg.get("file_source", {}) or {}).get("schema", {}) or {}
+        self.transform_cfg = self.job_cfg.get("transform", {}) or {}
+        self.transformer = Transformer(self.schema_cfg, self.transform_cfg, logger)
 
-        # Config de transformación (metadatos, hash, BK, etc.)
-        self.transform_cfg = job_cfg.get("transform") or {}
+        self._current_file: Path | None = None
 
-        # ⚠️ Orden correcto: (schema_cfg, logger, transform_cfg)
-        self.transformer = Transformer(self.schema_cfg, logger, self.transform_cfg)
-
-        self._current_file: str | None = None
-
-    def read_batches(self, file_path: str) -> Iterator[pd.DataFrame]:
-        """
-        Crea un reader para file_path y va rindiendo DataFrames (batches).
-        """
-        self._current_file = file_path
-        reader: BaseReader = self.reader_factory(file_path)
+    def read_batches(self, file_path: Path) -> Iterator[pd.DataFrame]:
+        self._current_file = Path(file_path)
+        reader: BaseReader = self.reader_factory(self._current_file)
         for df in reader.read():
             yield df
 
-    def transform(self, df: pd.DataFrame):
-        """
-        Aplica transformación completa y devuelve (good_df, bad_df).
-        """
+    def transform(self, df: pd.DataFrame) -> Tuple[pd.DataFrame, pd.DataFrame]:
         return self.transformer.transform(df, current_file=self._current_file)

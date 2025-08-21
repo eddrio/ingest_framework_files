@@ -1,0 +1,81 @@
+execution_control:
+  logging:
+    level: INFO
+    log_file: logs/etl_claims_xlsb.log
+  dead_letter_queue:
+    path: data/dlq/{filename}
+
+file_source:
+  # Procesa sólo binarios Excel
+  path_pattern: "data/inbox/claims/*.xlsb"
+
+  # Fuerza el tipo para la fábrica (si tu reader_factory lo soporta)
+  format: xlsb                 # csv | excel | xlsb | parquet
+
+  options:
+    sheet_name: "Claims"       # Hoja a leer (str | int | list | None). Usa None para todas.
+    engine: "pyxlsb"           # Motor para .xlsb (lectura). Requiere `pip install pyxlsb`.
+
+    # --- Opciones típicas (DESCOMENTA si las soportas en tu lector) ---
+    # header: 0                 # Fila de encabezados (0-index). None si no hay encabezados.
+    # skiprows: 0               # Saltar n filas al inicio.
+    # usecols: null             # "A:J" o lista de nombres/índices. Útil si hay columnas extra.
+    # nrows: null               # Limita cantidad de filas (debug/POC).
+    # keep_default_na: true     # Mantener NA por defecto (pandas)
+    # na_values: ["", "NULL", "Null", "NaN", "N/A", "None", "-"]  # Si implementas NA extra
+    # dtype: {}                 # NO aplica a .xlsb (pandas ignora dtype con pyxlsb); usar converters
+    # date_parser: null         # Normalmente NO se usa; casteo se hará en Transformer por schema
+
+  schema:
+    # Mapeo de nombres de columnas del archivo -> nombres del destino
+    mapping_mode: "lenient"    # "lenient" (no falla si falta) | "strict" (falla si no encuentra)
+    column_mapping: {}         # p.ej: {"Póliza": "poliza", "Fecha Siniestro": "claim_date"}
+
+    # Cultura/formatos de números/fechas (los usará tu Transformer)
+    thousands: ","
+    decimal: "."
+    date_format: "%Y-%m-%d"
+
+    # Definición de columnas destino (tipos, required, validaciones)
+    columns:
+      poliza:            { type: string, required: true, pattern: "^01\\.\\d{10}$" }
+      first_name:        { type: string, required: true }
+      last_name:         { type: string, required: true }
+      claim_date:        { type: date,    format: "%Y-%m-%d" }
+      claim_amount:      { type: decimal }
+      place_of_loss:     { type: string }
+      phone_number:      { type: string }
+      md_user_load:      { type: timestamp }  # la rellena el transform
+      md_origin:         { type: string }
+      md_hash:           { type: string }
+
+database_target:
+  destination_table: "CLAIMS"
+
+sql_path: "config/sql/merge_claims.sql"
+
+state_tracking:
+  method: sqlite
+  db_path: "data/state/state.db"
+  table_name: "CLAIMS_FILE_TRACKER"   # tabla dedicada por job
+
+transform:
+  md_user_load_from: "file_ctime"     # o "filename_date" si parseas fecha del nombre
+  md_origin_template: "{filename}"     # o "{path}"
+  business_key: ["poliza"]             # BK(s) que NO deben entrar al hash
+
+  hash:
+    enabled: true
+    # Si defines 'include', se usa ese orden exacto:
+    include:
+      - first_name
+      - last_name
+      - claim_date
+      - claim_amount
+      - place_of_loss
+      - phone_number
+    exclude: []                        # extra a excluir (además de md_* y BK)
+    algorithm: "sha256"                # sha256 | sha1 | md5
+    null_token: "<NULL>"
+    date_format: "%Y-%m-%d"
+    case: "none"                       # none | lower | upper

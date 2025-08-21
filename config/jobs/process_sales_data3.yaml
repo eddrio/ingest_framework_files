@@ -1,0 +1,110 @@
+execution_control:
+  logging:
+    level: INFO
+    log_file: logs/etl_sales.log
+    # propagate: false              # ← si no quieres que suba a root logger
+  dead_letter_queue:
+    path: data/dlq/{filename}       # {filename} o {basename}; útil para auditar filas malas
+    # enabled: true                 # ← si tu controlador admite ON/OFF explícito
+
+file_source:
+  # Qué archivos leer
+  path_pattern: "data/inbox/*.csv"
+
+  # Fuerza el tipo de lector (si tu fábrica lo soporta)
+  format: csv                       # csv | excel | parquet
+
+  # Opciones específicas de CSV (se pasan a pandas.read_csv en tu CsvReader)
+  options:
+    sep: ";"                        # delimitador
+    encoding: "utf-8"
+    na_values: ["", "NULL", "Null", "NaN", "N/A", "None", "-"]
+    # header: 0                     # fila de cabecera; None si no hay cabecera
+    # quotechar: '"'                # carácter de cita
+    # escapechar: "\\"              # escape de caracteres
+    # doublequote: true
+    # lineterminator: "\n"
+    # skiprows: 0
+    # nrows:                         # para limitar filas en pruebas
+    # on_bad_lines: "error"         # "error" | "warn" | "skip"
+    # skipinitialspace: false
+    # low_memory: false             # útil para tipos más estables
+    # encoding_errors: "strict"     # "strict" | "ignore" | "replace"
+    # chunksize: 5000               # si tu CsvReader soporta lectura por chunks
+
+  # Declaración de esquema (gobierna mapeo y casting)
+  schema:
+    mapping_mode: "lenient"         # "lenient" mapea lo que exista; "strict" exige 1:1
+    column_mapping:
+      "ventas id": sale_id          # ejemplo de normalización de cabeceras
+      # "Producto": product_name
+      # "Cantidad": quantity
+    thousands: ","                  # separador de miles esperado en numéricos
+    decimal: "."                    # separador decimal
+    date_format: "%Y-%m-%d"         # formato esperado si vienen como texto
+
+    # Columnas y tipos canónicos (el lector derivará dtypes/converters desde aquí)
+    columns:
+      sale_id:      { type: string, required: true }
+      product_name: { type: string, required: true }
+      quantity:     { type: int }                 # se proyecta a Int64 para aceptar nulos
+      sale_amount:  { type: decimal }             # se proyecta a float/Decimal según tu implementación
+      sale_date:    { type: date, format: "%Y-%m-%d" }
+      md_user_load: { type: timestamp }           # la rellena el transform
+      md_origin:    { type: string }
+      md_hash:      { type: string }
+
+database_target:
+  destination_table: "SALES"
+  # staging_prefix: "ORA$PTT_"      # prefijo para Private Temporary Tables (si no usas el env var)
+  # commit_every_file: true         # si tu repositorio soporta granularidad de commit
+
+# Ruta del MERGE SQL (con {staging_table} como placeholder)
+sql_path: "config/sql/merge_sales_data.sql"
+
+# Tracking por archivo en SQLite (una tabla por job para evitar “universal”)
+state_tracking:
+  method: sqlite
+  db_path: "data/state/state.db"
+  table_name: "SALES_FILE_TRACKER"  # cada job puede tener su propia tabla
+  # unique_key: "filename"          # si tu tracker permite personalizar la PK
+  # vacuum_on_close: false          # mantenimiento de la base si lo soporta
+
+# (Alternativa de tracking por CSV de log)
+# state_tracking:
+#   method: file
+#   log_file_path: "data/state/sales_tracker.csv"
+
+transform:
+  # De dónde sacar md_user_load
+  md_user_load_from: "file_ctime"   # "file_ctime" | "filename_date"
+  md_origin_template: "{filename}"  # usa "{path}" para ruta completa
+  business_key: ["sale_id"]         # BK(s) no entran al hash
+
+  # Si usas filename_date, define cómo parsearlo (opcional)
+  # filename_date_regex: "(?P<date>\\d{4}-\\d{2}-\\d{2})"
+  # filename_date_format: "%Y-%m-%d"
+
+  # Reglas de validación adicionales (si tu Validator las admite)
+  # validate:
+  #   non_null: ["sale_id", "product_name"]
+  #   unique: ["sale_id"]
+  #   regex:
+  #     product_name: ".+"
+
+  # Cálculo de hash de fila (para detectar cambios sin tocar BK)
+  hash:
+    enabled: true
+    # Si defines 'include', se usará exactamente ese orden
+    include: ["product_name", "quantity", "sale_amount", "sale_date"]
+    exclude: []                    # columnas a excluir adicionales (además de md_* y BK)
+    algorithm: "sha256"            # sha256 | sha1 | md5
+    null_token: "<NULL>"           # representación determinista de nulos
+    date_format: "%Y-%m-%d"        # normalización de fechas al hashear
+    case: "none"                   # none | lower | upper
+
+  # Qué hacer con filas inválidas
+  # bad_rows:
+  #   send_to_dlq: true            # requiere dead_letter_queue.path
+  #   dlq_suffix: ".bad.csv"       # sufijo para el archivo de descarte
+  #   log_first_n: 50              # registrar primeras N filas inválidas en el log

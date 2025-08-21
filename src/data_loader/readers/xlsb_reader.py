@@ -1,32 +1,64 @@
-# src/data_loader/readers/xlsb_reader.py
 from __future__ import annotations
-from typing import Iterator, Any, Dict
+from typing import Iterator, Dict, Any, List, Callable
+from pathlib import Path
 import pandas as pd
-
+from logging import Logger
 from src.data_loader.ports.readers import BaseReader
+
+
+def _schema_string_cols(schema_cfg: Dict[str, Any]) -> List[str]:
+    cols = (schema_cfg or {}).get("columns", {})
+    return [c for c, meta in cols.items() if str(meta.get("type", "")).lower() == "string"]
+
+
+def _make_string_converters(columns: List[str]) -> Dict[str, Callable]:
+    """Converters a string para preservar ceros a la izquierda (ej. póliza)."""
+    def to_str(x):
+        if pd.isna(x):
+            return None
+        return str(x)
+    return {c: to_str for c in columns}
 
 
 class XlsbReader(BaseReader):
     """
-    Lee .xlsb con engine='pyxlsb'. Requiere paquete 'pyxlsb'.
+    Lector Excel binario (.xlsb) con engine='pyxlsb'.
+    Lee solo la hoja indicada o, si no se indica, la primera hoja.
+    Usa converters para columnas string (derivadas del schema).
     """
+    def __init__(self, path: Path, schema_cfg: Dict[str, Any], logger: Logger, **options):
+        super().__init__(path, schema_cfg, logger, **options)
+
+        fs_opts = dict(self.options)
+        self.sheet_name = fs_opts.pop("sheet_name", None)          # str | int | None
+        self.engine = fs_opts.pop("engine", "pyxlsb")
+        self.read_kwargs = fs_opts
+
+        string_cols = _schema_string_cols(schema_cfg)
+        self.converters = _make_string_converters(string_cols)
+
+    def _first_sheet_name(self) -> str:
+        xls = pd.ExcelFile(self.path, engine=self.engine)
+        if not xls.sheet_names:
+            raise ValueError(f"{self.path.name}: el archivo .xlsb no contiene hojas")
+        return xls.sheet_names[0]
+
     def read(self) -> Iterator[pd.DataFrame]:
-        opts: Dict[str, Any] = dict(self.options)
-        sheet_opt = opts.get("sheet_name")  # opcional
+        try:
+            sheet = self.sheet_name if self.sheet_name is not None else self._first_sheet_name()
+            if self.sheet_name is None:
+                self.logger.info(f"Lector 'xlsb': usando primera hoja '{sheet}' de {self.path.name}")
+            else:
+                self.logger.info(f"Lector 'xlsb': usando hoja '{sheet}' de {self.path.name}")
 
-        self.logger.info(f"Fábrica de lectores: creando lector 'xlsb' para {self.path}")
-
-        if sheet_opt is not None:
-            df = pd.read_excel(self.path, sheet_name=sheet_opt, engine="pyxlsb")
+            df = pd.read_excel(
+                self.path,
+                sheet_name=sheet,
+                engine=self.engine,
+                converters=self.converters,
+                **self.read_kwargs,
+            )
             yield df
-            return
-
-        # Si no especifican hoja, pandas no lista bien nombres con pyxlsb, así que
-        # por simplicidad intentamos "Sheet1" y dejamos que falle si no existe.
-        try_names = ["Sheet1", 0]
-        for name in try_names:
-            try:
-                yield pd.read_excel(self.path, sheet_name=name, engine="pyxlsb")
-                break
-            except Exception:
-                continue
+        except Exception:
+            self.logger.exception(f"Error leyendo XLSB {self.path.name}")
+            raise
